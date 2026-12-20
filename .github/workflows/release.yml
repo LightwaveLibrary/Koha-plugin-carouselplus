@@ -1,0 +1,120 @@
+name: release
+# Builds a release on command, after you have merged into main:
+#   Actions > release > Run workflow, type the version (e.g. 0.2.0), Run.
+#
+# It stamps that version, runs every test, builds the Rust builder for both Linux CPU
+# types (x86_64 and aarch64, static musl builds that run on any distribution), builds the
+# Svelte front end, packages koha-carouselplus-X.Y.Z.kpz, and creates a DRAFT release
+# vX.Y.Z with the .kpz, the two binaries and their SHA-256 sums attached.
+# Open the draft under Releases, check it, and click Publish.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, e.g. 0.2.0'
+        required: true
+permissions:
+  contents: write
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - id: v
+        env:
+          INPUT: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          v="${INPUT#v}"
+          if ! printf '%s' "$v" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Not a version: $INPUT (use a number like 0.2.0)"; exit 1
+          fi
+          if gh release view "v$v" >/dev/null 2>&1; then
+            echo "::error::A release v$v already exists. Delete it first if it is an unpublished draft, or pick a new number."; exit 1
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+  builder:
+    needs: version
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - arch: x86_64
+            target: x86_64-unknown-linux-musl
+          - arch: aarch64
+            target: aarch64-unknown-linux-musl
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/set-version.sh "${{ needs.version.outputs.version }}"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: builder
+          key: ${{ matrix.target }}
+      # zig links static musl binaries for both CPUs from one runner.
+      - run: pip install ziglang cargo-zigbuild
+      - run: cd builder && cargo test
+        if: matrix.arch == 'x86_64'
+      - run: cd builder && cargo zigbuild --release --target ${{ matrix.target }}
+      - run: |
+          mkdir -p out
+          cp builder/target/${{ matrix.target }}/release/carouselplus-builder out/carouselplus-builder-${{ matrix.arch }}
+          file out/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: builder-${{ matrix.arch }}
+          path: out/
+
+  package:
+    needs: [version, builder]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/set-version.sh "${{ needs.version.outputs.version }}"
+
+      - run: sudo apt-get update -q && sudo apt-get install -y libjson-perl zip
+      - run: cd plugin && prove -I. -It/lib t/
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: cd frontend && npm ci && npm test && npm run build
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: builder-*
+          merge-multiple: true
+          path: plugin/Koha/Plugin/Pro/Koha/CarouselPlus/bin/
+      - run: chmod 0755 plugin/Koha/Plugin/Pro/Koha/CarouselPlus/bin/carouselplus-builder-*
+
+      - run: cd plugin && ./build.sh
+
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          V: ${{ needs.version.outputs.version }}
+        run: |
+          mkdir -p release
+          cp dist/*.kpz release/
+          cp plugin/Koha/Plugin/Pro/Koha/CarouselPlus/bin/carouselplus-builder-* release/
+          (cd release && sha256sum * > SHA256SUMS)
+          cat > notes.md <<NOTES
+          ## Download
+
+          **koha-carouselplus-$V.kpz**. In Koha, go to Administration › Manage plugins › Upload plugin.
+          Uploading over an installed plugin keeps your carousels. Don't uninstall first.
+
+          The .kpz already holds the builder program for both x86_64 and ARM (aarch64) Linux servers.
+          The two binaries are also attached on their own, with SHA256SUMS.
+          NOTES
+          gh release create "v$V" release/* --draft --target "$GITHUB_SHA" --title "v$V" \
+            --notes-file notes.md --generate-notes
+          echo "Draft v$V is ready: open Releases, check it, and click Publish." >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,51 @@
+/* The settings page. Koha's staff CSS (Bootstrap) styles the buttons and inputs. */
+.cpc { max-width: 1100px; }
+.cpc-head { display: flex; align-items: center; gap: 14px; margin: 8px 0 16px; }
+.cpc-head h1 { margin: 0; }
+.cpc-sub { margin: 2px 0 0; color: #555; }
+.cpc-version { font-size: .85em; color: #888; margin-left: 6px; }
+.cpc-list { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 12px; }
+.cpc-card { border: 1px solid #d0d7de; border-radius: 8px; padding: 12px 16px; background: #fff; }
+.cpc-off { opacity: .75; }
+.cpc-card-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+.cpc-card-head h2 { font-size: 1.15rem; margin: 0 0 4px; }
+.cpc-meta { margin: 0; color: #555; font-size: .9rem; }
+.cpc-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.cpc-footer { display: flex; gap: 10px; align-items: center; }
+.cpc-unsaved { color: #9a6700; }
+.cpc-empty { color: #555; }
+
+.cpe { margin-top: 12px; border-top: 1px solid #e5e7eb; padding-top: 12px; }
+.cpe fieldset { margin: 0 0 16px; padding: 0; border: 0; }
+.cpe legend { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+.cpe-row { display: grid; grid-template-columns: 200px 1fr; gap: 10px; align-items: center; margin-bottom: 10px; }
+.cpe-inline { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+.cpe-inline label { display: flex; flex-direction: column; gap: 4px; }
+.cpe-label { font-weight: 600; }
+.cpe-check, .cpe-inline label.cpe-check { display: flex; flex-direction: row; gap: 6px; align-items: center; font-weight: 600; }
+.cpe-narrow { max-width: 120px; }
+.cpe-hint { margin: -4px 0 10px; color: #555; font-size: .9rem; }
+.cpe-titles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.cpe-titles label { display: flex; flex-direction: column; gap: 2px; margin: 0; }
+.cpe-lang { font-size: .8rem; color: #555; }
+
+.cpe-modes { display: flex; gap: 8px; margin-bottom: 12px; }
+.cpe-mode { border: 1px solid #d0d7de; border-radius: 20px; padding: 4px 14px; cursor: pointer; }
+.cpe-mode input { margin-right: 6px; }
+.cpe-mode-on { border-color: #2b6cb0; background: #ebf4ff; }
+
+.cpe-themes { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.cpe-theme { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 6px; border-radius: 8px; border: 2px solid transparent; }
+.cpe-theme input { position: absolute; opacity: 0; }
+.cpe-theme-on { border-color: #2b6cb0; }
+.cpe-theme:focus-within { outline: 2px solid #2b6cb0; }
+.cpe-swatch { display: flex; align-items: center; gap: 6px; width: 72px; height: 44px; padding: 0 10px; border: 2px solid; border-radius: 6px; font-weight: 700; }
+.cpe-swatch span { width: 12px; height: 12px; border-radius: 50%; }
+
+.cpe-colors { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 12px; }
+.cpe-colors label { display: grid; grid-template-columns: auto; gap: 4px; }
+.cpe-colors input[type='color'] { width: 64px; height: 36px; padding: 0; border: 1px solid #d0d7de; border-radius: 6px; }
+.cpe-hex { width: 96px; font-family: monospace; }
+
+.cpe-preview { margin-top: 8px; }
+.cpe-preview .cp { margin-top: 6px; }

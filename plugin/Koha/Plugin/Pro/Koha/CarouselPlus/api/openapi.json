@@ -1,0 +1,367 @@
+{
+  "/carousels": {
+    "get": {
+      "x-mojo-to": "Pro::Koha::CarouselPlus::Controller#list_public",
+      "operationId": "carouselplusListCarousels",
+      "tags": [
+        "carouselplus"
+      ],
+      "parameters": [
+        {
+          "name": "library",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Library code of the OPAC being viewed"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The page's language tag, e.g. es-ES"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "responses": {
+        "200": {
+          "description": "Enabled carousels with their cached items",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "lang": {
+                "type": "string"
+              },
+              "i18n": {
+                "type": "object"
+              },
+              "carousels": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "400": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "401": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "403": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "404": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "500": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "/config": {
+    "get": {
+      "x-mojo-to": "Pro::Koha::CarouselPlus::Controller#get_config",
+      "operationId": "carouselplusGetConfig",
+      "tags": [
+        "carouselplus"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "responses": {
+        "200": {
+          "description": "Carousel settings and build status",
+          "schema": {
+            "type": "object"
+          }
+        },
+        "400": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "401": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "403": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "404": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "500": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "x-koha-authorization": {
+        "permissions": {
+          "plugins": "configure"
+        }
+      }
+    },
+    "put": {
+      "x-mojo-to": "Pro::Koha::CarouselPlus::Controller#put_config",
+      "operationId": "carouselplusPutConfig",
+      "tags": [
+        "carouselplus"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "schema": {
+            "type": "object"
+          },
+          "description": "{ carousels: [...] }"
+        }
+      ],
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "responses": {
+        "200": {
+          "description": "Saved settings",
+          "schema": {
+            "type": "object"
+          }
+        },
+        "400": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "401": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "403": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "404": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "500": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "x-koha-authorization": {
+        "permissions": {
+          "plugins": "configure"
+        }
+      }
+    }
+  },
+  "/carousels/{carousel_id}/rebuild": {
+    "post": {
+      "x-mojo-to": "Pro::Koha::CarouselPlus::Controller#rebuild",
+      "operationId": "carouselplusRebuildCarousel",
+      "tags": [
+        "carouselplus"
+      ],
+      "parameters": [
+        {
+          "name": "carousel_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "responses": {
+        "202": {
+          "description": "Rebuild started",
+          "schema": {
+            "type": "object"
+          }
+        },
+        "400": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "401": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "403": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "404": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "500": {
+          "description": "Error",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "x-koha-authorization": {
+        "permissions": {
+          "plugins": "configure"
+        }
+      }
+    }
+  }
+}

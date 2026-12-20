@@ -1,0 +1,19 @@
+{
+  "name": "carouselplus-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Svelte front end for the CarouselPlus Koha plugin: the OPAC carousel and the staff settings page",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "build": "ENTRY=carousel vite build && ENTRY=configure vite build",
+    "dev": "vite",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "svelte": "^5.63.0",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
