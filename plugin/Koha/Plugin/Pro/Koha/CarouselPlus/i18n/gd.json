@@ -74,6 +74,7 @@
   "previous": "Air ais",
   "rebuild": "Ath-thog an-dràsta",
   "report_id": "Àireamh na h-aithisge",
+  "sample_wallpapers": "Eisimpleirean beòthail",
   "save": "Sàbhail",
   "saved": "Air a shàbhaladh. Thathar ag ath-thogail nan carousels.",
   "saving": "Ga shàbhaladh…",
@@ -112,5 +113,10 @@
   "wallpaper_url": "Ceangal an deilbh",
   "warn_amazon": "Tha còmhdaichean Amazon dheth ann an Koha (roghainn siostaim OPACAmazonCoverImages). Cleachdaidh na carousels còmhdaichean Amazon, mar sin cuir air i.",
   "warn_builder": "Cha deach prògram togail CarouselPlus a lorg airson an fhrithealaiche seo, mar sin chan urrainnear carousels a thogail. Stàlaich am plugan às ùr o .kpz foillsichte.",
-  "warn_csp": "Tha Content Security Policy OPAC Koha a' bacadh dhealbhan Amazon, mar sin cha nochd còmhdach sam bith. Ann an koha-conf.xml, fo content_security_policy > opac, cuir https://images-na.ssl-images-amazon.com ri img-src, agus ath-thòisich Plack."
+  "warn_csp": "Tha Content Security Policy OPAC Koha a' bacadh dhealbhan Amazon, mar sin cha nochd còmhdach sam bith. Ann an koha-conf.xml, fo content_security_policy > opac, cuir https://images-na.ssl-images-amazon.com ri img-src, agus ath-thòisich Plack.",
+  "wp_aquarium": "Tanca-èisg",
+  "wp_city_night": "Baile mòr air an oidhche",
+  "wp_city_sunset": "Dol fodha na grèine sa bhaile",
+  "wp_northern_lights": "Na Fir-chlis",
+  "wp_snowfall": "Sneachda a' tuiteam"
 }

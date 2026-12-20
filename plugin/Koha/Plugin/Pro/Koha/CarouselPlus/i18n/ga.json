@@ -74,6 +74,7 @@
   "previous": "Siar",
   "rebuild": "Atóg anois",
   "report_id": "Uimhir na tuairisce",
+  "sample_wallpapers": "Samplaí beoite",
   "save": "Sábháil",
   "saved": "Sábháilte. Tá na timpealláin á n-atógáil.",
   "saving": "Á shábháil…",
@@ -112,5 +113,10 @@
   "wallpaper_url": "Nasc an phictiúir",
   "warn_amazon": "Tá clúdaigh Amazon múchta in Koha (rogha córais OPACAmazonCoverImages). Úsáideann na timpealláin clúdaigh Amazon, mar sin cas air í.",
   "warn_builder": "Níor aimsíodh clár tógála CarouselPlus don fhreastalaí seo, mar sin ní féidir timpealláin a thógáil. Athshuiteáil an breiseán ó .kpz eisithe.",
-  "warn_csp": "Cuireann Content Security Policy OPAC Koha bac ar íomhánna Amazon, mar sin ní thaispeánfar clúdach ar bith. In koha-conf.xml, faoi content_security_policy > opac, cuir https://images-na.ssl-images-amazon.com le img-src, ansin atosaigh Plack."
+  "warn_csp": "Cuireann Content Security Policy OPAC Koha bac ar íomhánna Amazon, mar sin ní thaispeánfar clúdach ar bith. In koha-conf.xml, faoi content_security_policy > opac, cuir https://images-na.ssl-images-amazon.com le img-src, ansin atosaigh Plack.",
+  "wp_aquarium": "Uisceadán",
+  "wp_city_night": "Cathair san oíche",
+  "wp_city_sunset": "Luí na gréine sa chathair",
+  "wp_northern_lights": "Na Saighneáin",
+  "wp_snowfall": "Sneachta ag titim"
 }

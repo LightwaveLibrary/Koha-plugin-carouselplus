@@ -20,7 +20,10 @@ customizations or OpacUserJS**, and never stores cover URLs ahead of time.
   (3D), grid, one title at a time. Optional autoplay that pauses on hover and respects the
   visitor's reduced-motion setting.
 - **Appearance per carousel**: a preset theme, your own hex colors from a color picker, or a
-  wallpaper picture (an `https://` link or a file from Tools > Upload).
+  wallpaper picture (an `https://` link or a file from Tools > Upload). Five animated sample
+  wallpapers come with the plugin: aquarium, city at night, city sunset, snowfall and
+  northern lights. They are small animated SVGs (10 to 30 KB) drawn by
+  `scripts/make-wallpapers.py`, and they hold still for visitors who ask for reduced motion.
 - **Languages**: English, Español, Français, Cymraeg, Gàidhlig and Gaeilge, using the same
   translation core as Koha Yellow Sticky. Carousel titles can be set per language. See
   [docs/translating.md](docs/translating.md).

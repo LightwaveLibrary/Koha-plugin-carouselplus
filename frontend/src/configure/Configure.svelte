@@ -155,7 +155,7 @@
             </div>
           </div>
           {#if editing === i}
-            <CarouselEditor bind:carousel={carousels[i]} {T} {lang} {languages} themes={setup.themes} choices={setup.choices} onchange={() => (dirty = true)} />
+            <CarouselEditor bind:carousel={carousels[i]} {T} {lang} {languages} themes={setup.themes} choices={setup.choices} api={setup.api} onchange={() => (dirty = true)} />
           {/if}
         </li>
       {/each}
