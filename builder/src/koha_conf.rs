@@ -26,8 +26,12 @@ impl std::error::Error for ConfError {}
 
 pub fn parse(xml: &str) -> Result<Database, ConfError> {
     let doc = roxmltree::Document::parse(xml).map_err(|e| ConfError(format!("koha-conf.xml: {e}")))?;
+    // The database settings are in the <config> directly under the root (<yazgfs>).
+    // Zebra's <server> blocks also hold a <config> (a path to a .cfg file), so a
+    // search of the whole tree would find the wrong one first.
     let config = doc
-        .descendants()
+        .root_element()
+        .children()
         .find(|n| n.has_tag_name("config"))
         .ok_or_else(|| ConfError("koha-conf.xml has no <config> section".into()))?;
 
@@ -59,8 +63,25 @@ pub fn parse(xml: &str) -> Result<Database, ConfError> {
 mod tests {
     use super::*;
 
+    // Shaped like a real koha-conf.xml: Zebra's <server> blocks come first and
+    // hold their own <config>, <database> and <user> elements.
     const SAMPLE: &str = r#"<yazgfs>
 <listen id="biblioserver">unix:/var/run/koha/alvordpl/bibliosocket</listen>
+<server id="biblioserver" listenref="biblioserver">
+    <config>/etc/koha/sites/alvordpl/zebra-biblios-dom.cfg</config>
+    <retrievalinfo>
+        <retrieval syntax="xml" name="marcxml"/>
+    </retrievalinfo>
+    <xi:include href="/etc/koha/zebradb/retrieval-info-bib-dom.xml" xmlns:xi="http://www.w3.org/2001/XInclude"/>
+</server>
+<serverinfo id="biblioserver">
+    <ccl2rpn>/etc/koha/zebradb/ccl.properties</ccl2rpn>
+    <user>kohauser</user>
+    <password>zebrapass</password>
+    <explain xmlns="http://explain.z3950.org/dtd/2.0/">
+        <serverInfo><database>biblios</database></serverInfo>
+    </explain>
+</serverinfo>
 <config>
  <db_scheme>mysql</db_scheme>
  <database>koha_alvordpl</database>
