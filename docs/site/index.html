@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CarouselPlus for Koha</title>
-<meta name="claude:search" content="A promotional landing page for CarouselPlus, a free plugin that puts book carousels on the Koha library catalogue (OPAC) home page. It opens with a working 3D merry-go-round of book covers over animated wallpapers you can switch, then lists features, screenshots, languages, how it works and install steps. Like a product site or app store page for open-source library software.">
+<meta name="claude:search" content="A promotional landing page for CarouselPlus, a free plugin that puts book carousels on the Koha library catalogue (OPAC) home page. It opens with a working 3D merry-go-round of book covers over animated wallpapers you can switch, then shows the five wallpapers large and lists features, screenshots, languages, how it works and install steps. Like a product site or app store page for open-source library software.">
 <link rel="icon" href="img/carouselplus-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:Fredoka,"Segoe UI",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
 h1{font-size:clamp(34px,5vw,52px)}
@@ -97,8 +97,19 @@ nav .links a:hover{background:var(--sky)}
 .never svg{flex:none;width:28px;height:28px;margin-top:1px}
 
 /* shots */
-.shots{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:32px}
-@media(max-width:860px){.shots{grid-template-columns:minmax(0,1fr)}}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:32px}
+.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:20px 40px;align-items:center;margin-top:56px}
+.wide figcaption{font-size:17px;margin:0}.wide figcaption b{display:block;font:600 24px/1.15 Fredoka,sans-serif;color:var(--ink);margin-bottom:8px}
+@media(max-width:860px){.shots,.wide{grid-template-columns:minmax(0,1fr)}.wide figcaption{order:2}}
+.wps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.wps figure{position:relative;border-radius:14px;overflow:hidden;background:#0b2540}
+.wps figure:first-child{grid-column:1/-1}
+.wps img{width:100%;aspect-ratio:16/5;object-fit:cover;border:0;border-radius:0;box-shadow:none}
+.wps figure:first-child img{aspect-ratio:16/4.4}
+.wps figure::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(4,20,40,.75))}
+.wps figcaption{position:absolute;z-index:1;left:14px;bottom:12px;margin:0;color:#fff;font:600 20px Fredoka,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+@media(max-width:560px){.wps{grid-template-columns:minmax(0,1fr)}}
+.wpsband{background:var(--deep);color:#fff}.wpsband .intro{color:#c3d4ec}
 figure{margin:0}
 figure img{border-radius:12px;border:1px solid var(--line);box-shadow:0 12px 30px rgba(26,54,93,.14);width:100%}
 figcaption{font-size:15px;color:var(--soft);margin-top:10px}
@@ -148,6 +159,7 @@ footer a{color:#fff;font-weight:700}
     <a href="#top" aria-label="CarouselPlus home"><img class="logo light-logo" src="img/carouselplus-logo-light.svg" alt="CarouselPlus for Koha" width="229" height="44"><img class="logo dark-logo" src="img/carouselplus-logo-dark.svg" alt="CarouselPlus for Koha" width="229" height="44"></a>
     <div class="links">
       <a href="#features">Features</a>
+      <a href="#wallpapers">Wallpapers</a>
       <a href="#screenshots">Screenshots</a>
       <a href="#install">Install</a>
       <a class="gh" href="https://github.com/LightwaveLibrary/Koha-plugin-carouselplus">GitHub</a>
@@ -188,6 +200,14 @@ footer a{color:#fff;font-weight:700}
   </div>
 </header>
 
+<section class="band wpsband" id="wallpapers">
+  <div class="wrap">
+    <h2>Five animated wallpapers, included</h2>
+    <p class="intro">Fish swim, snow falls, city windows light up and the aurora drifts. Each one is a small animated SVG of 10 to 30 KB, and it holds still for visitors who ask for reduced motion. You can also use your own picture.</p>
+    <div class="wps" id="wps"></div>
+  </div>
+</section>
+
 <section class="band" id="features">
   <div class="wrap">
     <h2>Everything a home page carousel should do</h2>
@@ -212,20 +232,22 @@ footer a{color:#fff;font-weight:700}
     <p class="intro">Screenshots from a test Koha with the plugin installed.</p>
     <div class="shots">
       <figure>
-        <img src="img/opac-aquarium.webp" alt="The OPAC home page carousel turning over the aquarium wallpaper, with real book covers and the title and author under the front cover" width="867" height="511" loading="lazy">
-        <figcaption>The OPAC carousel on the aquarium wallpaper, with real covers.</figcaption>
+        <img src="img/opac-ring.png" alt="The merry-go-round on an OPAC home page with real book covers on a plain background" width="867" height="490" loading="lazy">
+        <figcaption>The merry-go-round on an OPAC home page, with real covers.</figcaption>
       </figure>
-      <div class="stackf">
-        <figure>
-          <img src="img/settings-filters.webp" alt="Settings: titles from newest titles with covers, dropdowns for library, item type and collection code, number of titles 30, layout merry-go-round" width="1100" height="520" loading="lazy">
-          <figcaption>Pick the source and filter it with dropdowns of your own libraries, item types and collections.</figcaption>
-        </figure>
-        <figure>
-          <img src="img/settings-appearance.webp" alt="Settings: appearance with theme, custom colours or wallpaper, six theme swatches and a live preview of the ring" width="1100" height="680" loading="lazy">
-          <figcaption>Choose a theme, your own colours or a wallpaper, and watch the preview change as you go.</figcaption>
-        </figure>
-      </div>
+      <figure>
+        <img src="img/opac-aquarium.png" alt="The same carousel turning over the aquarium wallpaper" width="867" height="511" loading="lazy">
+        <figcaption>The same carousel on the aquarium wallpaper.</figcaption>
+      </figure>
     </div>
+    <figure class="wide">
+      <figcaption><b>Filters from dropdowns</b>Pick where titles come from, then narrow them with dropdowns of your own libraries, item types and collection codes.</figcaption>
+      <img src="img/settings-filters.png" alt="Settings: titles from newest titles with covers, dropdowns for library, item type and collection code, number of titles 30, layout merry-go-round" width="1100" height="520" loading="lazy">
+    </figure>
+    <figure class="wide">
+      <figcaption><b>Wallpapers with a live preview</b>Click a sample wallpaper or paste a picture link, set how much to darken it, and watch the preview change as you go.</figcaption>
+      <img src="img/settings-wallpaper.png" alt="Settings: wallpaper appearance with the five animated samples, a picture link, size and darken controls, and a live preview of the ring on the aquarium" width="1100" height="692" loading="lazy">
+    </figure>
   </div>
 </section>
 
@@ -409,6 +431,7 @@ ro.observe(ring);
 measure(); caption(); restart(); requestAnimationFrame(loop);
 
 /* ---------- page content ---------- */
+$('wps').innerHTML = wps.filter(w=>w[0]).map(([f,l])=>`<figure><img src="wallpapers/${f}.svg" alt="${l} wallpaper, animated"><figcaption>${l}</figcaption></figure>`).join('');
 const icon = (body) => `<svg viewBox="0 0 52 52" aria-hidden="true">${body}</svg>`;
 const feats = [
   [icon('<ellipse cx="26" cy="40" rx="22" ry="6" fill="#3182ce"/><rect x="24" y="8" width="4" height="32" fill="#d69e2e"/><rect x="8" y="18" width="10" height="16" rx="1" fill="#dd6b20"/><rect x="21" y="20" width="10" height="16" rx="1" fill="#38a169"/><rect x="34" y="18" width="10" height="16" rx="1" fill="#805ad5"/><path d="M26 4 8 16h36z" fill="#e53e3e"/>'),
