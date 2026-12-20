@@ -6,6 +6,8 @@
 use std::io::Read;
 use std::time::Duration;
 
+use ureq::tls::{Certificate, PemItem, RootCerts, TlsConfig, parse_pem};
+
 /// Cover sizes Koha uses: M on the record page, L when you click it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Size {
@@ -73,13 +75,61 @@ pub struct Checker {
     agent: ureq::Agent,
 }
 
+/// The server's own certificate bundle, if it has one. Using it means a server behind
+/// a proxy that the system trusts also works for the builder. Without one, the
+/// certificates built into the builder are used.
+const SYSTEM_BUNDLES: [&str; 3] = [
+    "/etc/ssl/certs/ca-certificates.crt", // Debian, Ubuntu
+    "/etc/pki/tls/certs/ca-bundle.crt",   // RHEL, Rocky, Alma
+    "/etc/ssl/cert.pem",                  // Alpine and others
+];
+
+fn system_roots(ca_file: Option<&str>) -> Option<RootCerts> {
+    let paths: Vec<&str> = match ca_file {
+        Some(f) => vec![f],
+        None => SYSTEM_BUNDLES.to_vec(),
+    };
+    for path in paths {
+        let Ok(pem) = std::fs::read(path) else { continue };
+        let certs: Vec<Certificate<'static>> = parse_pem(&pem)
+            .filter_map(|item| match item {
+                Ok(PemItem::Certificate(c)) => Some(c),
+                _ => None,
+            })
+            .collect();
+        if !certs.is_empty() {
+            return Some(RootCerts::new_with_certs(&certs));
+        }
+    }
+    None
+}
+
 impl Checker {
-    pub fn new() -> Self {
+    /// `ca_file`: a PEM bundle to trust instead of the system's (optional).
+    pub fn new(ca_file: Option<&str>) -> Self {
+        let mut tls = TlsConfig::builder();
+        if let Some(roots) = system_roots(ca_file) {
+            tls = tls.root_certs(roots);
+        }
         let config = ureq::Agent::config_builder()
             .timeout_global(Some(Duration::from_secs(10)))
             .user_agent("CarouselPlus cover check (Koha plugin)")
+            .tls_config(tls.build())
             .build();
         Self { agent: config.into() }
+    }
+
+    /// Checks one cover and says why it failed, for --check-cover.
+    pub fn explain(&self, isbn: &str) -> String {
+        let url = amazon_url(isbn, Size::Medium);
+        match self.agent.get(&url).call() {
+            Err(e) => format!("{url}: request failed: {e}"),
+            Ok(mut resp) => {
+                let mut buf = Vec::new();
+                let _ = resp.body_mut().as_reader().take(64 * 1024).read_to_end(&mut buf);
+                format!("{url}: {} bytes, size {:?}, real cover: {}", buf.len(), image_size(&buf), is_real_cover(&buf))
+            }
+        }
     }
 
     /// Fetches the medium cover and reports whether it is a real image.

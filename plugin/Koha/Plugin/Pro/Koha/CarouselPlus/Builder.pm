@@ -8,6 +8,8 @@ use Modern::Perl;
 
 use POSIX qw(setsid);
 
+use C4::Context;
+
 sub new {
     my ( $class, $args ) = @_;
     return bless { plugin => $args->{plugin} }, $class;
@@ -39,6 +41,17 @@ sub binary {
     chmod 0755, $path unless -x $path;
 
     return $path;
+}
+
+=head2 log_file
+
+carouselplus.log in Koha's log folder (logdir in koha-conf.xml).
+
+=cut
+
+sub log_file {
+    my $dir = C4::Context->config('logdir') || '/tmp';
+    return "$dir/carouselplus.log";
 }
 
 =head2 run
@@ -81,9 +94,11 @@ sub run {
         setsid();
         my $grandchild = fork();
         POSIX::_exit(0) if !defined $grandchild || $grandchild;
-        open STDIN,  '<', '/dev/null';
-        open STDOUT, '>', '/dev/null';
-        open STDERR, '>', '/dev/null';
+        # The builder's messages go to Koha's log folder, so a failed build can be traced.
+        my $log = $self->log_file;
+        open STDIN,  '<',  '/dev/null';
+        open STDOUT, '>',  '/dev/null';
+        open STDERR, '>>', $log or open STDERR, '>', '/dev/null';
         exec(@cmd) or POSIX::_exit(127);
     }
 

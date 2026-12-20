@@ -21,6 +21,20 @@ my @SETTING_KEYS = qw(
     missing_cover placement libraries cache_hours appearance
 );
 
+sub _plugin {
+    return Koha::Plugin::Pro::Koha::CarouselPlus->new;
+}
+
+sub _cache_rows {
+    my ($plugin) = @_;
+    my $table = $plugin->get_qualified_table_name('cache');
+    my $rows  = C4::Context->dbh->selectall_hashref(
+        "SELECT carousel_id, items, status, message, built_at FROM $table",
+        'carousel_id'
+    );
+    return $rows || {};
+}
+
 =head2 list_public
 
 GET /carousels: enabled carousels with their cached items, for the OPAC.

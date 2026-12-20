@@ -21,8 +21,8 @@ use carousel::{Carousel, Source};
 #[command(version, about)]
 struct Args {
     /// Path to koha-conf.xml (defaults to $KOHA_CONF).
-    #[arg(long, env = "KOHA_CONF")]
-    koha_conf: String,
+    #[arg(long, env = "KOHA_CONF", required_unless_present = "check_cover")]
+    koha_conf: Option<String>,
 
     /// The plugin's Perl class, used to find its settings in plugin_data.
     #[arg(long, default_value = "Koha::Plugin::Pro::Koha::CarouselPlus")]
@@ -47,6 +47,14 @@ struct Args {
     /// Most titles to look at per carousel before giving up.
     #[arg(long, default_value_t = 3000)]
     max_scan: usize,
+
+    /// A PEM certificate bundle to trust for Amazon (default: the server's own bundle).
+    #[arg(long, env = "CAROUSELPLUS_CA_FILE")]
+    ca_file: Option<String>,
+
+    /// Check one ISBN's Amazon cover, say what came back, and exit. Needs no database.
+    #[arg(long, value_name = "ISBN")]
+    check_cover: Option<String>,
 }
 
 fn main() -> ExitCode {
@@ -61,18 +69,25 @@ fn main() -> ExitCode {
 }
 
 fn run(args: &Args) -> Result<(), Box<dyn std::error::Error>> {
+    let checker = covers::Checker::new(args.ca_file.as_deref());
+
+    if let Some(raw) = &args.check_cover {
+        let isbn = isbn::normalize(raw).ok_or_else(|| format!("'{raw}' is not a valid ISBN"))?;
+        println!("{}", checker.explain(&isbn));
+        return Ok(());
+    }
+
     if !db::valid_table_name(&args.cache_table) {
         return Err(format!("invalid cache table name '{}'", args.cache_table).into());
     }
 
-    let xml = std::fs::read_to_string(&args.koha_conf)
-        .map_err(|e| format!("cannot read {}: {e}", args.koha_conf))?;
+    let conf = args.koha_conf.as_deref().unwrap_or_default();
+    let xml = std::fs::read_to_string(conf).map_err(|e| format!("cannot read {conf}: {e}"))?;
     let database = koha_conf::parse(&xml)?;
     let mut conn = db::connect(&database)?;
 
     let settings = db::load_carousels(&mut conn, &args.plugin_class)?.unwrap_or_else(|| "[]".into());
     let carousels: Vec<Carousel> = serde_json::from_str(&settings)?;
-    let checker = covers::Checker::new();
 
     let mut failed = 0;
     for c in carousels.iter().filter(|c| args.carousel.as_deref().is_none_or(|id| id == c.id)) {
