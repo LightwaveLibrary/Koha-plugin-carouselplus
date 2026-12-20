@@ -61,7 +61,7 @@
   let target = null;
   let drag = null;
   let dragged = false;
-  let ring = $derived(ringSize(visible.length, stageWidth, Number(carousel.cover_height) || 220));
+  let ring = $derived(ringSize(visible.length, stageWidth, Number(carousel.cover_height) || undefined));
   let front = $derived(layout === 'ring' ? frontIndex(pos, visible.length) : index);
   // Who rides in each seat right now; a seat takes its next title while it is behind.
   let riders = $derived(
@@ -73,7 +73,7 @@
 
   function seatStyle(s) {
     const bob = reduceMotion ? 0 : Math.sin(clock * 1.6 + s * 1.7) * 7;
-    return place(s, ring.slots, pos, ring.radius, bob);
+    return place(s, ring.slots, pos, ring.rx, ring.rz, bob);
   }
 
   function ringClick(e, i) {
@@ -98,7 +98,7 @@
     }
     if (dragged) {
       target = null;
-      pos = drag.pos - (dx / Math.max(ring.radius, 1)) * (ring.slots / (2 * Math.PI));
+      pos = drag.pos - (dx / Math.max(ring.rx, 1)) * (ring.slots / (2 * Math.PI));
     }
   }
   function dragEnd() {
@@ -191,7 +191,7 @@
     <div
       class="cp-stage"
       bind:clientWidth={stageWidth}
-      style="--cp-cover-h:{ring.cover}px;--cp-ring-r:{ring.radius}px;perspective:{PERSPECTIVE}px"
+      style="--cp-cover-h:{ring.cover}px;--cp-ring-r:{ring.rz}px;--cp-ring-x:{ring.rx}px;--cp-tilt:{ring.tilt}deg;perspective:{PERSPECTIVE}px"
       onpointerdown={dragStart}
       onpointermove={dragMove}
       onpointerup={dragEnd}
