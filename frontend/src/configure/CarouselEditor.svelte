@@ -5,7 +5,7 @@
   import Carousel from '../carousel/Carousel.svelte';
   import { styleFromAppearance } from '../lib/style.js';
 
-  let { carousel = $bindable(), T, lang, languages, themes, choices = {}, onchange } = $props();
+  let { carousel = $bindable(), T, lang, languages, themes, choices = {}, api = '', onchange } = $props();
 
   const HEX = /^#[0-9a-fA-F]{6}$/;
   const uid = `cpe-${carousel.id}`;
@@ -34,6 +34,18 @@
 
   function changed() {
     onchange?.();
+  }
+
+  // Animated sample wallpapers shipped with the plugin (scripts/make-wallpapers.py).
+  const samples = ['aquarium', 'city-night', 'city-sunset', 'snowfall', 'northern-lights'].map((id) => ({
+    id,
+    url: `${api}/static/dist/wallpapers/${id}.svg`,
+  }));
+
+  function useSample(sample) {
+    // The pictures are dark enough for white titles, so they need little veil.
+    Object.assign(carousel.appearance.wallpaper, { url: sample.url, fit: 'cover', dim: 0.1, text: '#ffffff' });
+    changed();
   }
 
   function setLibraries() {
@@ -265,6 +277,18 @@
         {/each}
       </div>
     {:else}
+      <div class="cpe-row">
+        <span class="cpe-label">{T('sample_wallpapers')}</span>
+        <div class="cpe-samples">
+          {#each samples as sample (sample.id)}
+            <button type="button" class={['cpe-sample', { 'cpe-sample-on': carousel.appearance.wallpaper.url === sample.url }]}
+              aria-pressed={carousel.appearance.wallpaper.url === sample.url} onclick={() => useSample(sample)}>
+              <img src={sample.url} alt="" width="120" height="38" />
+              <span>{T('wp_' + sample.id.replace('-', '_'))}</span>
+            </button>
+          {/each}
+        </div>
+      </div>
       <div class="cpe-row">
         <label for="{uid}-wp" class="cpe-label">{T('wallpaper_url')}</label>
         <input id="{uid}-wp" type="url" class={['form-control', { 'is-invalid': !wallpaperOk }]} bind:value={carousel.appearance.wallpaper.url} placeholder="https://…" />

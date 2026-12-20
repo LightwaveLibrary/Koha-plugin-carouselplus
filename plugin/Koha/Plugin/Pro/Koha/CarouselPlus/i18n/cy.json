@@ -74,6 +74,7 @@
   "previous": "Blaenorol",
   "rebuild": "Ailadeiladu nawr",
   "report_id": "Rhif yr adroddiad",
+  "sample_wallpapers": "Enghreifftiau wedi'u hanimeiddio",
   "save": "Cadw",
   "saved": "Wedi cadw. Mae'r carwseli'n cael eu hailadeiladu.",
   "saving": "Wrthi'n cadw…",
@@ -112,5 +113,10 @@
   "wallpaper_url": "Dolen y llun",
   "warn_amazon": "Mae cloriau Amazon wedi'u diffodd yn Koha (dewis system OPACAmazonCoverImages). Mae'r carwseli'n defnyddio cloriau Amazon, felly trowch ef ymlaen.",
   "warn_builder": "Methwyd dod o hyd i raglen adeiladu CarouselPlus ar gyfer y gweinydd hwn, felly does dim modd adeiladu carwseli. Ailosodwch yr ategyn o .kpz rhyddhad.",
-  "warn_csp": "Mae Content Security Policy OPAC Koha yn rhwystro delweddau Amazon, felly ni fydd cloriau'n ymddangos. Yn koha-conf.xml, dan content_security_policy > opac, ychwanegwch https://images-na.ssl-images-amazon.com at img-src, yna ailgychwynnwch Plack."
+  "warn_csp": "Mae Content Security Policy OPAC Koha yn rhwystro delweddau Amazon, felly ni fydd cloriau'n ymddangos. Yn koha-conf.xml, dan content_security_policy > opac, ychwanegwch https://images-na.ssl-images-amazon.com at img-src, yna ailgychwynnwch Plack.",
+  "wp_aquarium": "Acwariwm",
+  "wp_city_night": "Dinas yn y nos",
+  "wp_city_sunset": "Machlud dros y ddinas",
+  "wp_northern_lights": "Goleuni'r Gogledd",
+  "wp_snowfall": "Eira'n disgyn"
 }

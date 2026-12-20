@@ -58,10 +58,11 @@ subtest 'English fills the gaps' => sub {
 # Keys the front end builds from a prefix, e.g. T('layout_' + carousel.layout).
 my %DYNAMIC = (
     color_  => [qw(background text accent)],
-    layout_ => [qw(row coverflow grid featured)],
+    layout_ => [qw(ring row coverflow grid featured)],
     mode_   => [qw(theme colors wallpaper)],
     source_ => [qw(newest_with_covers newest list report)],
     status_ => [qw(building pending error never ok)],
+    wp_     => [qw(aquarium city_night city_sunset snowfall northern_lights)],
     theme_  => [ map { $_->{id} } do { require Koha::Plugin::Pro::Koha::CarouselPlus::Appearance; Koha::Plugin::Pro::Koha::CarouselPlus::Appearance::themes() } ],
 );
 

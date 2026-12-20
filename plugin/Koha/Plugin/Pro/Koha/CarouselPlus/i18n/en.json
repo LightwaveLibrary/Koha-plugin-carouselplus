@@ -74,6 +74,7 @@
   "previous": "Previous",
   "rebuild": "Rebuild now",
   "report_id": "Report number",
+  "sample_wallpapers": "Animated samples",
   "save": "Save",
   "saved": "Saved. The carousels are being rebuilt.",
   "saving": "Saving…",
@@ -112,5 +113,10 @@
   "wallpaper_url": "Picture link",
   "warn_amazon": "Amazon cover images are turned off in Koha (system preference OPACAmazonCoverImages). Carousels use Amazon covers, so turn it on.",
   "warn_builder": "The CarouselPlus builder program for this server was not found, so carousels can't be built. Reinstall the plugin from a release .kpz.",
-  "warn_csp": "Koha's Content Security Policy for the OPAC blocks Amazon images, so no covers will show. In koha-conf.xml, under content_security_policy > opac, add https://images-na.ssl-images-amazon.com to img-src, then restart Plack."
+  "warn_csp": "Koha's Content Security Policy for the OPAC blocks Amazon images, so no covers will show. In koha-conf.xml, under content_security_policy > opac, add https://images-na.ssl-images-amazon.com to img-src, then restart Plack.",
+  "wp_aquarium": "Aquarium",
+  "wp_city_night": "City at night",
+  "wp_city_sunset": "City sunset",
+  "wp_northern_lights": "Northern lights",
+  "wp_snowfall": "Snowfall"
 }

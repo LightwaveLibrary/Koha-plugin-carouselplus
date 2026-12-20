@@ -74,6 +74,7 @@
   "previous": "Anterior",
   "rebuild": "Reconstruir ahora",
   "report_id": "Número de informe",
+  "sample_wallpapers": "Fondos animados de muestra",
   "save": "Guardar",
   "saved": "Guardado. Los carruseles se están reconstruyendo.",
   "saving": "Guardando…",
@@ -112,5 +113,10 @@
   "wallpaper_url": "Enlace de la imagen",
   "warn_amazon": "Las portadas de Amazon están desactivadas en Koha (preferencia del sistema OPACAmazonCoverImages). Los carruseles usan portadas de Amazon, así que actívela.",
   "warn_builder": "No se encontró el programa de construcción de CarouselPlus para este servidor, así que no se pueden construir carruseles. Reinstale el complemento desde un .kpz publicado.",
-  "warn_csp": "La Content Security Policy del OPAC de Koha bloquea las imágenes de Amazon, así que no se verá ninguna cubierta. En koha-conf.xml, en content_security_policy > opac, añada https://images-na.ssl-images-amazon.com a img-src y reinicie Plack."
+  "warn_csp": "La Content Security Policy del OPAC de Koha bloquea las imágenes de Amazon, así que no se verá ninguna cubierta. En koha-conf.xml, en content_security_policy > opac, añada https://images-na.ssl-images-amazon.com a img-src y reinicie Plack.",
+  "wp_aquarium": "Acuario",
+  "wp_city_night": "Ciudad de noche",
+  "wp_city_sunset": "Atardecer en la ciudad",
+  "wp_northern_lights": "Aurora boreal",
+  "wp_snowfall": "Nevada"
 }
