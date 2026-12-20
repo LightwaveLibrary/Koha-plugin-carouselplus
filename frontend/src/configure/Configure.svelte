@@ -119,6 +119,9 @@
   {#if !loading && !warnings.amazon}
     <div class="alert alert-warning">{T('warn_amazon')}</div>
   {/if}
+  {#if setup.csp_blocks_covers}
+    <div class="alert alert-warning">{T('warn_csp')}</div>
+  {/if}
   {#if !loading && !warnings.builder}
     <div class="alert alert-warning">{T('warn_builder')}</div>
   {/if}
@@ -152,7 +155,7 @@
             </div>
           </div>
           {#if editing === i}
-            <CarouselEditor bind:carousel={carousels[i]} {T} {lang} {languages} themes={setup.themes} onchange={() => (dirty = true)} />
+            <CarouselEditor bind:carousel={carousels[i]} {T} {lang} {languages} themes={setup.themes} choices={setup.choices} onchange={() => (dirty = true)} />
           {/if}
         </li>
       {/each}

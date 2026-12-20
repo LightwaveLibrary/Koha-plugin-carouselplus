@@ -49,3 +49,7 @@
 
 .cpe-preview { margin-top: 8px; }
 .cpe-preview .cp { margin-top: 6px; }
+
+.cpe-libs { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.cpe-libs .cpe-check { font-weight: 400; }
+.cpe-inline select { min-width: 200px; }

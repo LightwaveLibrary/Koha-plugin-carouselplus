@@ -48,30 +48,29 @@ sub new {
 
 =head1 Plugin hooks
 
-=head2 opac_head
-
-Adds the carousel stylesheet. Tiny and cacheable, so it is safe on every page.
-
-=cut
-
-sub opac_head {
-    my ($self) = @_;
-    return qq{<link rel="stylesheet" href="$API_BASE/static/dist/carousel.css" media="print" onload="this.media='all'">};
-}
-
 =head2 opac_js
 
 Adds a loader of a few hundred bytes. Koha calls this on every OPAC page, so the
-loader only fetches the carousel bundle on the OPAC home page.
+loader only fetches the carousel's script and stylesheet on the OPAC home page.
+
+Koha 25.05 and later can send a Content-Security-Policy that blocks inline
+scripts without the page's nonce, so the loader carries the nonce when there is
+one. The script and stylesheet it adds come from this Koha ('self').
 
 =cut
 
 sub opac_js {
     my ($self) = @_;
+    my $nonce = csp_nonce();
+    my $attr  = defined $nonce ? qq{ nonce="$nonce"} : '';
     return <<"JS";
-<script>
+<script$attr>
 (function () {
   if (!document.body || document.body.id !== 'opac-main') return;
+  var css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = '$API_BASE/static/dist/carousel.css';
+  document.head.appendChild(css);
   var s = document.createElement('script');
   s.type = 'module';
   s.src = '$API_BASE/static/dist/carousel.js';
@@ -80,6 +79,22 @@ sub opac_js {
 })();
 </script>
 JS
+}
+
+=head2 csp_nonce
+
+The nonce of this page's Content-Security-Policy, or undef when Koha sends none
+(CSP off, or a Koha older than 25.05).
+
+=cut
+
+sub csp_nonce {
+    my $nonce = eval {
+        require Koha::ContentSecurityPolicy;
+        my $csp = Koha::ContentSecurityPolicy->new;
+        $csp->is_enabled ? $csp->get_nonce : undef;
+    };
+    return defined $nonce && $nonce =~ /^[A-Za-z0-9+\/=_-]+$/ ? $nonce : undef;
 }
 
 =head2 configure
@@ -99,13 +114,16 @@ sub configure {
             version => $VERSION,
             themes  => [ $self->themes ],
             i18n    => $self->catalogues,
+            choices => $self->choices,
+            csp_blocks_covers => csp_blocks_covers() ? \1 : \0,
         }
     );
     s{</}{<\\/}g for $setup;    # keep "</script>" inside the JSON from ending the tag
 
     $template->param(
-        api_base => $API_BASE,
-        setup    => $setup,
+        api_base  => $API_BASE,
+        setup     => $setup,
+        csp_nonce => csp_nonce(),
         version  => $VERSION,
     );
     $self->output_html( $template->output() );
@@ -225,9 +243,9 @@ sub default_carousel {
         enabled     => \1,
         source      => { type => 'newest_with_covers' },
         limit       => 30,
-        layout      => 'row',
+        layout      => 'ring',
         show_titles => 'below',
-        autoplay    => { enabled => \0, delay_seconds => 4, direction => 'left' },
+        autoplay    => { enabled => \1, delay_seconds => 4, direction => 'left' },
         missing_cover => 'hide',
         placement   => { position => 'below_main' },
         libraries   => [],
@@ -239,6 +257,54 @@ sub default_carousel {
             wallpaper => { url => '', fit => 'cover', dim => 0.35, text => '#ffffff' },
         },
     };
+}
+
+=head2 csp_blocks_covers
+
+True when the OPAC sends a Content-Security-Policy whose img-src (or default-src)
+doesn't allow Amazon's image host, so browsers would refuse every cover. Koha
+25.05 and later can turn this policy on in koha-conf.xml; the settings page then
+says which line to change.
+
+=cut
+
+sub csp_blocks_covers {
+    my $policy = eval {
+        require Koha::ContentSecurityPolicy;
+        my $csp = Koha::ContentSecurityPolicy->new;
+        $csp->is_enabled( { interface => 'opac' } ) ? $csp->header_value( { interface => 'opac' } ) : undef;
+    };
+    return 0 unless $policy;
+    my ($img) = $policy =~ /(?:^|;)\s*img-src\b([^;]*)/;
+    ($img) = $policy =~ /(?:^|;)\s*default-src\b([^;]*)/ unless defined $img;
+    return 0 unless defined $img;
+    my $ok = qr{(?:\*|https:|https://images-na\.ssl-images-amazon\.com|https://\*\.ssl-images-amazon\.com)};
+    return $img =~ /(?:^|\s)$ok(?:\s|$)/ ? 0 : 1;
+}
+
+=head2 choices
+
+The libraries, item types and collection codes this Koha has, for the settings
+page's dropdowns: { libraries => [{code, name}], itemtypes => [...], ccodes => [...] }.
+Collection codes are the CCODE authorised values; many libraries have none, and
+the page then offers only "Any". A failed query gives an empty list, never an error.
+
+=cut
+
+sub choices {
+    my ($self) = @_;
+    my $dbh = C4::Context->dbh;
+    my %sql = (
+        libraries => 'SELECT branchcode, branchname FROM branches ORDER BY branchname',
+        itemtypes => 'SELECT itemtype, description FROM itemtypes ORDER BY description',
+        ccodes    => q{SELECT authorised_value, lib FROM authorised_values WHERE category = 'CCODE' ORDER BY lib},
+    );
+    my %out;
+    for my $key ( keys %sql ) {
+        my $rows = eval { $dbh->selectall_arrayref( $sql{$key} ) } || [];
+        $out{$key} = [ map { { code => $_->[0], name => ( defined $_->[1] && length $_->[1] ? $_->[1] : $_->[0] ) } } @$rows ];
+    }
+    return \%out;
 }
 
 =head2 themes

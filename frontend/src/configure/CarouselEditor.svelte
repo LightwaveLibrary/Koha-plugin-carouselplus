@@ -5,7 +5,7 @@
   import Carousel from '../carousel/Carousel.svelte';
   import { styleFromAppearance } from '../lib/style.js';
 
-  let { carousel = $bindable(), T, lang, languages, themes, onchange } = $props();
+  let { carousel = $bindable(), T, lang, languages, themes, choices = {}, onchange } = $props();
 
   const HEX = /^#[0-9a-fA-F]{6}$/;
   const uid = `cpe-${carousel.id}`;
@@ -19,7 +19,18 @@
   carousel.appearance.colors ||= { background: '#ffffff', text: '#1f2933', accent: '#2b6cb0' };
   carousel.appearance.wallpaper ||= { url: '', fit: 'cover', dim: 0.35, text: '#ffffff' };
 
-  let librariesText = $state((carousel.libraries || []).join(', '));
+  carousel.libraries ||= [];
+  for (const k of ['branch', 'itemtype', 'ccode']) carousel.source[k] ??= '';
+  let librariesText = $state(carousel.libraries.join(', '));
+
+  // The dropdowns' entries, from this Koha. A code saved earlier that Koha no
+  // longer has stays on the list, marked, so saving doesn't drop it silently.
+  function options(list, current) {
+    const out = (list || []).map((o) => ({ code: o.code, name: o.name === o.code ? o.code : `${o.name} (${o.code})` }));
+    if (current && !out.some((o) => o.code === current)) out.unshift({ code: current, name: T('unknown_code', { code: current }) });
+    return out;
+  }
+  const libraryList = choices.libraries || [];
 
   function changed() {
     onchange?.();
@@ -27,6 +38,14 @@
 
   function setLibraries() {
     carousel.libraries = librariesText.split(/[\s,]+/).map((s) => s.trim()).filter(Boolean);
+    changed();
+  }
+
+  function toggleLibrary(code, on) {
+    const set = new Set(carousel.libraries);
+    if (on) set.add(code);
+    else set.delete(code);
+    carousel.libraries = libraryList.map((l) => l.code).filter((c) => set.has(c));
     changed();
   }
 
@@ -97,9 +116,24 @@
     {/if}
     {#if carousel.source.type === 'newest_with_covers' || carousel.source.type === 'newest'}
       <div class="cpe-row cpe-inline">
-        <label>{T('filter_branch')} <input type="text" class="form-control" bind:value={carousel.source.branch} placeholder="MAIN" /></label>
-        <label>{T('filter_itemtype')} <input type="text" class="form-control" bind:value={carousel.source.itemtype} placeholder="BK" /></label>
-        <label>{T('filter_ccode')} <input type="text" class="form-control" bind:value={carousel.source.ccode} placeholder="FIC" /></label>
+        <label>{T('filter_branch')}
+          <select class="form-select" bind:value={carousel.source.branch}>
+            <option value="">{T('any_library')}</option>
+            {#each options(choices.libraries, carousel.source.branch) as o (o.code)}<option value={o.code}>{o.name}</option>{/each}
+          </select>
+        </label>
+        <label>{T('filter_itemtype')}
+          <select class="form-select" bind:value={carousel.source.itemtype}>
+            <option value="">{T('any_itemtype')}</option>
+            {#each options(choices.itemtypes, carousel.source.itemtype) as o (o.code)}<option value={o.code}>{o.name}</option>{/each}
+          </select>
+        </label>
+        <label>{T('filter_ccode')}
+          <select class="form-select" bind:value={carousel.source.ccode} disabled={!choices.ccodes?.length && !carousel.source.ccode}>
+            <option value="">{choices.ccodes?.length || carousel.source.ccode ? T('any_ccode') : T('no_ccodes')}</option>
+            {#each options(choices.ccodes, carousel.source.ccode) as o (o.code)}<option value={o.code}>{o.name}</option>{/each}
+          </select>
+        </label>
       </div>
     {:else if carousel.source.type === 'list'}
       <div class="cpe-row">
@@ -134,6 +168,7 @@
     <div class="cpe-row">
       <label for="{uid}-layout" class="cpe-label">{T('layout')}</label>
       <select id="{uid}-layout" class="form-select" bind:value={carousel.layout}>
+        <option value="ring">{T('layout_ring')}</option>
         <option value="row">{T('layout_row')}</option>
         <option value="coverflow">{T('layout_coverflow')}</option>
         <option value="grid">{T('layout_grid')}</option>
@@ -173,9 +208,22 @@
       {/if}
     </div>
     <div class="cpe-row">
-      <label for="{uid}-libs" class="cpe-label">{T('libraries')}</label>
-      <input id="{uid}-libs" type="text" class="form-control" bind:value={librariesText} onblur={setLibraries} placeholder={T('libraries_all')} />
+      {#if libraryList.length}
+        <span class="cpe-label">{T('libraries')}</span>
+        <div class="cpe-libs">
+          {#each libraryList as l (l.code)}
+            <label class="cpe-check">
+              <input type="checkbox" checked={carousel.libraries.includes(l.code)} onchange={(e) => toggleLibrary(l.code, e.currentTarget.checked)} />
+              {l.name}
+            </label>
+          {/each}
+        </div>
+      {:else}
+        <label for="{uid}-libs" class="cpe-label">{T('libraries')}</label>
+        <input id="{uid}-libs" type="text" class="form-control" bind:value={librariesText} onblur={setLibraries} placeholder={T('libraries_all')} />
+      {/if}
     </div>
+    {#if libraryList.length}<p class="cpe-hint">{T('hint_libraries')}</p>{/if}
     <div class="cpe-row">
       <label for="{uid}-cache" class="cpe-label">{T('cache_hours')}</label>
       <input id="{uid}-cache" type="number" min="1" max="168" class="form-control cpe-narrow" bind:value={carousel.cache_hours} />
