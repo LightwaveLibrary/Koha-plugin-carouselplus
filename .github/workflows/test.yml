@@ -1,0 +1,43 @@
+name: test
+# Runs on every push and pull request: Perl, Rust and front-end tests, then a test .kpz
+# (x86_64 builder only) you can download from the run's Artifacts.
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Perl: translations and appearance checks (no Koha needed)
+      - run: sudo apt-get update -q && sudo apt-get install -y libjson-perl musl-tools zip
+      - run: cd plugin && prove -I. -It/lib t/
+
+      # Rust builder
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+          targets: x86_64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: builder
+      - run: cd builder && cargo clippy --all-targets -- -D warnings
+      - run: cd builder && cargo test
+      - run: cd builder && cargo build --release --target x86_64-unknown-linux-musl
+
+      # Svelte front end
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: cd frontend && npm ci && npm test && npm run build
+
+      - name: Test package
+        run: |
+          cp builder/target/x86_64-unknown-linux-musl/release/carouselplus-builder \
+             plugin/Koha/Plugin/Pro/Koha/CarouselPlus/bin/carouselplus-builder-x86_64
+          cd plugin && ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kpz
+          path: dist/*.kpz

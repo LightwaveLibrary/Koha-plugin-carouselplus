@@ -1,0 +1,101 @@
+/* CarouselPlus on the OPAC. Every color comes from a --cp-* variable, so a theme,
+   custom colors and a wallpaper all work the same way. With no variables set
+   (the "opac" theme) the carousel takes the OPAC's own colors. */
+
+.carouselplus-host { margin: 1.5rem 0; }
+
+.cp {
+  --cp-cover-h: 180px;
+  --cp-gap: 16px;
+  position: relative;
+  padding: 16px 16px 12px;
+  border-radius: 12px;
+  color: var(--cp-text, inherit);
+  background-color: var(--cp-bg, transparent);
+  background-image: var(--cp-wallpaper, none);
+  background-size: var(--cp-wallpaper-size, cover);
+  background-repeat: var(--cp-wallpaper-repeat, no-repeat);
+  background-position: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* A wallpaper gets a dark veil so titles stay readable on any picture. */
+.cp-wallpaper { --cp-text: #fff; }
+.cp-wallpaper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--cp-dim, .35);
+  z-index: -1;
+}
+
+.cp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.cp-title { margin: 0; font-size: 1.35rem; color: inherit; }
+.cp-controls { display: flex; gap: 6px; }
+.cp-btn {
+  min-width: 36px; height: 36px; padding: 0 10px;
+  border: 1px solid currentColor; border-radius: 18px;
+  background: transparent; color: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer;
+}
+.cp-btn:hover, .cp-btn:focus-visible { background: var(--cp-accent, #2b6cb0); border-color: var(--cp-accent, #2b6cb0); color: #fff; }
+
+.cp-track { list-style: none; margin: 0; padding: 0; }
+.cp-link { display: block; color: inherit; text-decoration: none; }
+.cp-link:focus-visible { outline: 3px solid var(--cp-accent, #2b6cb0); outline-offset: 3px; border-radius: 6px; }
+
+.cp-cover {
+  display: flex; align-items: flex-end; justify-content: center;
+  height: var(--cp-cover-h); aspect-ratio: 2 / 3;
+}
+.cp-cover img {
+  max-height: 100%; max-width: 100%;
+  border-radius: 4px; box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+  transition: transform .2s ease;
+}
+.cp-link:hover img { transform: translateY(-4px); }
+
+.cp-placeholder, .cp-textcover {
+  width: 100%; height: 100%; border-radius: 4px;
+  background: var(--cp-accent, #2b6cb0); color: #fff;
+}
+.cp-placeholder { opacity: .25; }
+.cp-textcover { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 12px; text-align: center; overflow: hidden; }
+.cp-textcover-title { font-weight: 700; font-size: .95rem; line-height: 1.2; }
+.cp-textcover-author { font-size: .8rem; opacity: .85; }
+
+.cp-caption { display: block; margin-top: 8px; font-size: .85rem; line-height: 1.3; }
+.cp-item-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; }
+.cp-item-author { display: block; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-titles-hover .cp-caption { display: none; }
+
+/* Row: a horizontal strip that scrolls and snaps. */
+.cp-row .cp-track, .cp-grid .cp-track { display: flex; gap: var(--cp-gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 6px; }
+.cp-row .cp-item { flex: 0 0 auto; width: calc(var(--cp-cover-h) * 2 / 3); scroll-snap-align: start; }
+
+/* Grid: wraps instead of scrolling. */
+.cp-grid .cp-track { flex-wrap: wrap; overflow: visible; justify-content: center; }
+.cp-grid .cp-item { width: calc(var(--cp-cover-h) * 2 / 3); }
+
+/* Coverflow: covers stand in 3D around the one in front. */
+.cp-coverflow { --cp-cover-h: 220px; }
+.cp-coverflow .cp-track { position: relative; height: calc(var(--cp-cover-h) + 70px); perspective: 900px; transform-style: preserve-3d; }
+.cp-coverflow .cp-item { position: absolute; left: 50%; top: 0; width: calc(var(--cp-cover-h) * 2 / 3); transition: transform .45s ease, opacity .45s ease; }
+.cp-coverflow .cp-item { text-align: center; }
+.cp-coverflow .cp-item:not(.cp-current) .cp-caption { visibility: hidden; }
+
+/* Featured: one large title at a time. */
+.cp-featured { --cp-cover-h: 280px; }
+.cp-featured .cp-item { text-align: center; }
+.cp-featured .cp-caption { font-size: 1rem; }
+
+@media (max-width: 600px) {
+  .cp { --cp-cover-h: 150px; padding: 12px; }
+  .cp-coverflow { --cp-cover-h: 170px; }
+  .cp-featured { --cp-cover-h: 220px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp *, .cp *::before { transition: none !important; }
+}

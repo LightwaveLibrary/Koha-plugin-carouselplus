@@ -1,0 +1,9 @@
+# Release packages (plugin/build.sh)
+/dist/
+# Built by the frontend (npm run build) and the release workflow; never committed
+/plugin/Koha/Plugin/Pro/Koha/CarouselPlus/dist/
+/plugin/Koha/Plugin/Pro/Koha/CarouselPlus/bin/*
+!/plugin/Koha/Plugin/Pro/Koha/CarouselPlus/bin/.gitkeep
+node_modules/
+/builder/target/
+.DS_Store

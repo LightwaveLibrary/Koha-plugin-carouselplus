@@ -1,0 +1,37 @@
+[% USE raw %]
+[% INCLUDE 'doc-head-open.inc' %]
+<title>CarouselPlus &rsaquo; Plugins &rsaquo; Koha</title>
+[% INCLUDE 'doc-head-close.inc' %]
+<link rel="stylesheet" href="[% api_base | html %]/static/dist/configure.css">
+</head>
+<body id="plugins_carouselplus_configure" class="plugins">
+[% WRAPPER 'header.inc' %]
+    [% INCLUDE 'cat-search.inc' %]
+[% END %]
+
+[% WRAPPER 'sub-header.inc' %]
+    [% WRAPPER breadcrumbs %]
+        [% WRAPPER breadcrumb_item %]
+            <a href="/cgi-bin/koha/plugins/plugins-home.pl">Plugins</a>
+        [% END %]
+        [% WRAPPER breadcrumb_item bc_active= 1 %]
+            <span>CarouselPlus</span>
+        [% END %]
+    [% END #/ WRAPPER breadcrumbs %]
+[% END #/ WRAPPER sub-header.inc %]
+
+<div class="main container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <main>
+                [%# The Svelte settings app (frontend/src/configure) mounts here. %]
+                <div id="carouselplus-configure"></div>
+                <noscript>CarouselPlus settings need JavaScript.</noscript>
+            </main>
+        </div>
+    </div>
+</div>
+
+<script>window.CarouselPlusSetup = [% setup | $raw %];</script>
+<script type="module" src="[% api_base | html %]/static/dist/configure.js"></script>
+[% INCLUDE 'intranet-bottom.inc' %]
