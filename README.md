@@ -80,10 +80,15 @@ carouselplus-builder --koha-conf /etc/koha/sites/<instance>/koha-conf.xml --dry-
 
 ## Release
 
-After merging into `main`: **Actions › release › Run workflow**, type the version (for
-example `0.2.0`) and run it. The workflow stamps the version, runs every test, builds both
-Linux binaries and the .kpz, and creates a **draft** release `v0.2.0` with them attached.
-Check the draft under Releases and click Publish.
+After merging into `main`: **Actions › release › Run workflow**, type the new tag (for
+example `v0.2.0`) and run it. The workflow stamps the version, runs every test, builds both
+Linux binaries and the .kpz, and **publishes** release `v0.2.0` with them attached. There
+is no draft to publish. This is the same flow as Koha Sentinel.
+
+- Typing the tag of a release that already exists rebuilds its .kpz from that tag.
+- Publishing a release yourself under Releases also builds and attaches the .kpz.
+- Leftover draft releases are deleted on each run, so an old draft can't be published by
+  mistake.
 
 ## License
 
