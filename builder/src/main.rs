@@ -129,6 +129,7 @@ fn build_one(
     args: &Args,
 ) -> Result<(String, String), Box<dyn std::error::Error>> {
     let has_cover = |isbn: &str| checker.has_cover(isbn);
+    let unanswered_before = checker.unanswered();
 
     let (items, stats) = match &c.source {
         Source::NewestWithCovers { filters } => carousel::build(
@@ -156,6 +157,18 @@ fn build_one(
             return Err(format!("saved report {report_id}: report sources are not built yet").into());
         }
     };
+
+    // Nothing kept because Amazon didn't answer is an outage, not an empty
+    // collection: report it and leave the last good list in place.
+    let unanswered = checker.unanswered() - unanswered_before;
+    if stats.kept == 0 && unanswered > 0 {
+        return Err(format!(
+            "could not reach Amazon to check covers ({unanswered} of {} checks got no answer); \
+             the last good list is kept. Test with: carouselplus-builder --check-cover 9780306406157",
+            stats.scanned
+        )
+        .into());
+    }
 
     let note = format!("{} titles kept from {} looked at", stats.kept, stats.scanned);
     Ok((serde_json::to_string(&items)?, note))

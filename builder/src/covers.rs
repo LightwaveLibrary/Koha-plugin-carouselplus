@@ -73,6 +73,8 @@ pub fn is_real_cover(bytes: &[u8]) -> bool {
 /// Checks covers over HTTP. One agent is shared by all worker threads.
 pub struct Checker {
     agent: ureq::Agent,
+    /// Cover checks that got no answer from Amazon (network, TLS or HTTP errors).
+    unanswered: std::sync::atomic::AtomicUsize,
 }
 
 /// The server's own certificate bundle, if it has one. Using it means a server behind
@@ -116,7 +118,7 @@ impl Checker {
             .user_agent("CarouselPlus cover check (Koha plugin)")
             .tls_config(tls.build())
             .build();
-        Self { agent: config.into() }
+        Self { agent: config.into(), unanswered: Default::default() }
     }
 
     /// Checks one cover and says why it failed, for --check-cover.
@@ -137,14 +139,25 @@ impl Checker {
     pub fn has_cover(&self, isbn: &str) -> bool {
         let url = amazon_url(isbn, Size::Medium);
         let Ok(mut resp) = self.agent.get(&url).call() else {
+            self.no_answer();
             return false;
         };
         let mut buf = Vec::with_capacity(4096);
         let reader = resp.body_mut().as_reader();
         if reader.take(64 * 1024).read_to_end(&mut buf).is_err() {
+            self.no_answer();
             return false;
         }
         is_real_cover(&buf)
+    }
+
+    fn no_answer(&self) {
+        self.unanswered.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    }
+
+    /// How many cover checks so far got no answer from Amazon.
+    pub fn unanswered(&self) -> usize {
+        self.unanswered.load(std::sync::atomic::Ordering::Relaxed)
     }
 }
 

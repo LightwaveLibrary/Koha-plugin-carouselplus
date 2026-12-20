@@ -26,11 +26,20 @@ fn default_missing() -> String {
     "hide".into()
 }
 
+/// Item filters. A blank value (the settings page's "Any") means no filter.
 #[derive(Debug, Default, Deserialize, Clone)]
 pub struct Filters {
+    #[serde(default, deserialize_with = "blank_is_none")]
     pub branch: Option<String>,
+    #[serde(default, deserialize_with = "blank_is_none")]
     pub itemtype: Option<String>,
+    #[serde(default, deserialize_with = "blank_is_none")]
     pub ccode: Option<String>,
+}
+
+fn blank_is_none<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Option<String>, D::Error> {
+    let v: Option<String> = Option::deserialize(d)?;
+    Ok(v.map(|s| s.trim().to_string()).filter(|s| !s.is_empty()))
 }
 
 #[derive(Debug, Deserialize)]
@@ -206,6 +215,24 @@ mod tests {
         assert!(c.needs_cover());
         match c.source {
             Source::NewestWithCovers { filters } => assert_eq!(filters.branch.as_deref(), Some("MAIN")),
+            _ => panic!("wrong source"),
+        }
+    }
+
+    #[test]
+    fn blank_filters_mean_any() {
+        let c = carousel(r#"{"id":"n","source":{"type":"newest","branch":"","itemtype":"  ","ccode":null}}"#);
+        match c.source {
+            Source::Newest { filters } => {
+                assert_eq!(filters.branch, None);
+                assert_eq!(filters.itemtype, None);
+                assert_eq!(filters.ccode, None);
+            }
+            _ => panic!("wrong source"),
+        }
+        let c = carousel(r#"{"id":"n","source":{"type":"newest","itemtype":" BK "}}"#);
+        match c.source {
+            Source::Newest { filters } => assert_eq!(filters.itemtype.as_deref(), Some("BK")),
             _ => panic!("wrong source"),
         }
     }

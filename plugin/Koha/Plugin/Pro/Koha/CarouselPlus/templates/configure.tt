@@ -32,6 +32,6 @@
     </div>
 </div>
 
-<script>window.CarouselPlusSetup = [% setup | $raw %];</script>
+<script[% IF csp_nonce %] nonce="[% csp_nonce | html %]"[% END %]>window.CarouselPlusSetup = [% setup | $raw %];</script>
 <script type="module" src="[% api_base | html %]/static/dist/configure.js"></script>
 [% INCLUDE 'intranet-bottom.inc' %]

@@ -13,8 +13,12 @@ customizations or OpacUserJS**, and never stores cover URLs ahead of time.
 - **Newest titles with covers**: finds the most recently added titles (30 by default) that
   actually have an Amazon cover, so the carousel never fills with blanks.
 - Other sources: newest titles, a public list (saved SQL reports are planned).
-- Layouts: scrolling row, coverflow (3D), grid, one title at a time. Optional autoplay that
-  pauses on hover and respects the visitor's reduced-motion setting.
+- **Filters** from dropdowns of this Koha's libraries, item types and collection codes
+  (collection code is optional; Koha without collection codes just shows "Any").
+- Layouts: **merry-go-round** (the default: covers ride a turning 3D ring, bobbing like
+  carousel horses; drag or click a cover to spin it to the front), scrolling row, coverflow
+  (3D), grid, one title at a time. Optional autoplay that pauses on hover and respects the
+  visitor's reduced-motion setting.
 - **Appearance per carousel**: a preset theme, your own hex colors from a color picker, or a
   wallpaper picture (an `https://` link or a file from Tools > Upload).
 - **Languages**: English, Español, Français, Cymraeg, Gàidhlig and Gaeilge, using the same
@@ -41,6 +45,19 @@ The .kpz ships static builder binaries for x86_64 and ARM (aarch64) Linux.
 Download `koha-carouselplus-X.Y.Z.kpz` from [Releases](../../releases) and upload it in
 Koha under Administration › Manage plugins. Then open the plugin's **Configure** page.
 Turn on the `OPACAmazonCoverImages` system preference if it is off.
+
+### Troubleshooting
+
+- **No covers on the OPAC, and the settings page warns about the Content Security Policy.**
+  Koha 25.05 and later can send a Content-Security-Policy (koha-conf.xml,
+  `content_security_policy` › `opac`). Its built-in policy allows images only from Koha
+  itself, so browsers refuse Amazon covers. Set `csp_header_value` to your policy with
+  `https://images-na.ssl-images-amazon.com` added to `img-src`, then stop and start Plack.
+- **Settings page errors** are logged in `plack-api-error.log` in Koha's log folder.
+- **Builder errors** (it runs in the background) are in `carouselplus.log` in the same folder.
+  To check that the server can reach Amazon:
+  `.../CarouselPlus/bin/carouselplus-builder-x86_64 --check-cover 9780306406157`.
+- After installing a new version, run `koha-plack --stop <instance>; koha-plack --start <instance>`.
 
 ## Develop
 
