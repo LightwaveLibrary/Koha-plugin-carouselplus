@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarouselPlus for Koha</title>
+<meta name="claude:search" content="A promotional landing page for CarouselPlus, a free plugin that puts book carousels on the Koha library catalogue (OPAC) home page. It opens with a working 3D merry-go-round of book covers over animated wallpapers you can switch, then lists features, screenshots, languages, how it works and install steps. Like a product site or app store page for open-source library software.">
+<link rel="icon" href="img/carouselplus-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1a2e);--ink:light-dark(#1a202c,#e8eef7);--soft:light-dark(#4a5568,#a9b8cc);
+--blue:#2c5282;--deep:#1a365d;--sky:light-dark(#ebf4ff,#132744);--green:light-dark(#2f855a,#68d391);--brass:#f6e05e;--line:light-dark(#dbe3ee,#22385a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Fredoka,"Segoe UI",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:.4em}
+h3{font-size:21px;margin-bottom:.3em;line-height:1.2}
+p{margin:0 0 1em}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+pre,.scroll{overflow-x:auto}
+code{font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+nav .logo{height:44px;width:auto}
+nav .dark-logo{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .light-logo{display:none}:root:not([data-theme=light]) .dark-logo{display:block}}
+:root[data-theme=dark] .light-logo{display:none}:root[data-theme=dark] .dark-logo{display:block}
+nav .links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav .links a{text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px}
+nav .links a:hover{background:var(--sky)}
+@media(max-width:700px){nav .links a:not(.gh){display:none}}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+@media(max-width:860px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#e3edfa;margin:0}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #fff}
+.btn.primary{background:var(--brass);color:#1a202c;border-color:var(--brass)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.ver{font-size:14px;color:#c3d4ec;margin-top:10px}
+
+/* demo stage */
+.demo{margin-top:clamp(28px,4vw,48px);border-radius:18px 18px 0 0;overflow:hidden;position:relative;background:#14304f;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.stage{position:relative;height:clamp(380px,46vw,540px);overflow:hidden;user-select:none;touch-action:pan-y}
+.stage .wp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage.plain{background:#f7fafc}
+.stage.plain .bar h3,.stage.plain .cap{color:#1a202c;text-shadow:none}
+.stage.plain .ctl button{color:#1a202c;border-color:#1a202c}
+.bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;padding:16px 18px;z-index:5;gap:8px}
+.bar h3{color:#fff;margin:0;text-shadow:0 1px 4px rgba(0,0,0,.5);font-family:"Nunito Sans",sans-serif;font-weight:700;font-size:22px}
+.ctl{margin-left:auto;display:flex;gap:8px}
+.ctl button{min-width:44px;height:44px;border-radius:999px;border:2px solid #fff;background:rgba(0,0,0,.15);color:#fff;font:700 16px "Nunito Sans",sans-serif;cursor:pointer;padding:0 14px}
+.ring{position:absolute;left:0;right:0;top:18%;bottom:16%;perspective:1400px;perspective-origin:50% 30%}
+.cover{position:absolute;left:50%;top:50%;border-radius:4px;cursor:pointer;will-change:transform;box-shadow:0 10px 24px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#fff;-webkit-box-reflect:below 4px linear-gradient(transparent 70%,rgba(255,255,255,.22))}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6%;background:rgba(0,0,0,.18)}
+.cover b{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.05;display:block;hyphens:auto;overflow-wrap:break-word}
+.cover i{font-style:normal;opacity:.9;font-weight:700}
+.cover.front{outline:3px solid #63b3ed;outline-offset:1px}
+.cap{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);z-index:5;line-height:1.35}
+.cap b{display:block;font-size:17px}
+.pick{background:var(--deep);padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.pick span{color:#c3d4ec;font-size:15px;margin-right:4px}
+.pick button{min-height:44px;padding:4px 14px 4px 4px;border-radius:999px;border:2px solid transparent;background:#24487a;color:#fff;font:700 15px "Nunito Sans",sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer}
+.pick button img,.pick button .sw{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#f7fafc}
+.pick button[aria-pressed=true]{border-color:var(--brass);background:#2c5a94}
+.note{font-size:13px;color:#c3d4ec;text-align:center;background:var(--deep);margin:0;padding:0 16px 14px}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px;margin-top:36px}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.feats{grid-template-columns:minmax(0,1fr)}}
+.feat svg{width:52px;height:52px;margin-bottom:12px}
+.feat p{color:var(--soft);margin:0}
+.intro{max-width:66ch;color:var(--soft);font-size:18px}
+.big{font-family:Fredoka,sans-serif;font-weight:600;color:var(--green);font-size:clamp(44px,6vw,68px);line-height:1;display:block;margin-bottom:6px}
+
+/* clean */
+.clean{background:var(--sky)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.never{list-style:none;margin:0;padding:0}
+.never li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);font-size:18px}
+.never li:last-child{border-bottom:0}
+.never svg{flex:none;width:28px;height:28px;margin-top:1px}
+
+/* shots */
+.shots{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:32px}
+@media(max-width:860px){.shots{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+figure img{border-radius:12px;border:1px solid var(--line);box-shadow:0 12px 30px rgba(26,54,93,.14);width:100%}
+figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+.stackf{display:grid;gap:28px}
+
+/* languages */
+.langs{background:var(--blue);color:#fff}
+.langs .intro{color:#e3edfa}
+.lang{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:24px}
+.lang span{font-family:Fredoka,sans-serif;font-weight:500;font-size:clamp(22px,3vw,34px);background:#24487a;padding:8px 22px;border-radius:999px}
+.lang span em{font-style:normal;color:var(--brass)}
+
+/* how */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;counter-reset:s}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}}
+.step{padding:22px 26px 24px;border-top:6px solid var(--blue);background:var(--sky);position:relative}
+.step+.step{border-left:2px solid var(--bg)}
+@media(max-width:860px){.step+.step{border-left:0;border-top-width:6px;margin-top:2px}}
+.step .tag{display:inline-block;font-size:14px;font-weight:700;background:var(--blue);color:#fff;border-radius:6px;padding:2px 10px;margin-bottom:12px}
+.step p{color:var(--soft);margin:0}
+
+/* install */
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:22px}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start}
+.steps .n{width:52px;height:52px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:600 24px Fredoka,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .steps .n{color:#0d1a2e}}
+:root[data-theme=dark] .steps .n{color:#0d1a2e}
+.steps p{margin:0;color:var(--soft)}
+.tip{background:var(--sky);border-radius:14px;padding:20px 22px}
+.tip h3{font-size:19px}
+.codebox{position:relative;background:#1a202c;color:#e2e8f0;border-radius:10px;margin-top:10px}
+.codebox pre{margin:0;padding:14px 16px;padding-right:84px}
+.codebox code{overflow-wrap:normal;white-space:pre}
+.copy{position:absolute;top:6px;right:6px;min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid #4a5568;background:#2d3748;color:#fff;font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+
+footer{background:var(--deep);color:#c3d4ec;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer img{height:40px;width:40px}
+footer a{color:#fff;font-weight:700}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a href="#top" aria-label="CarouselPlus home"><img class="logo light-logo" src="img/carouselplus-logo-light.svg" alt="CarouselPlus for Koha" width="229" height="44"><img class="logo dark-logo" src="img/carouselplus-logo-dark.svg" alt="CarouselPlus for Koha" width="229" height="44"></a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#install">Install</a>
+      <a class="gh" href="https://github.com/LightwaveLibrary/Koha-plugin-carouselplus">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <h1>Put your newest books on a merry-go-round, right on the Koha home page</h1>
+      <div>
+        <p class="lead">CarouselPlus is a free Koha plugin that shows fast, good-looking book carousels on your OPAC, with Amazon covers, filters from your own catalogue and five animated wallpapers.</p>
+        <div class="btns">
+          <a class="btn primary" href="https://github.com/LightwaveLibrary/Koha-plugin-carouselplus/releases/latest">Download the .kpz</a>
+          <a class="btn" href="https://github.com/LightwaveLibrary/Koha-plugin-carouselplus">Source on GitHub</a>
+        </div>
+        <p class="ver">Latest release v0.1.5 · GPL-3.0 · x86_64 and ARM Linux</p>
+      </div>
+    </div>
+
+    <div class="demo">
+      <div class="stage" id="stage">
+        <img class="wp" id="wp" src="wallpapers/aquarium.svg" alt="">
+        <div class="bar"><h3>New arrivals</h3>
+          <div class="ctl">
+            <button type="button" id="pause">Pause</button>
+            <button type="button" id="prev" aria-label="Previous title">‹</button>
+            <button type="button" id="next" aria-label="Next title">›</button>
+          </div>
+        </div>
+        <div class="ring" id="ring" aria-label="Sample carousel of new arrivals"></div>
+        <div class="cap" id="cap" aria-live="polite"></div>
+      </div>
+      <div class="pick" id="pick" role="group" aria-label="Wallpaper"><span>Try a wallpaper:</span></div>
+      <p class="note">A live sample. The covers are drawn for this page; on your OPAC the carousel shows your library's own titles with their Amazon covers. Drag, click a cover, or use the arrow keys.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <h2>Everything a home page carousel should do</h2>
+    <p class="intro">Set it up from one settings page in the staff client. No HTML to paste, no news items to edit.</p>
+    <div class="feats" id="feats"></div>
+  </div>
+</section>
+
+<section class="band clean" id="clean">
+  <div class="wrap cols">
+    <div>
+      <h2>Clean by design</h2>
+      <p class="intro">Coming from the InLibro Carrousel plugin? CarouselPlus does the same job without touching the parts of Koha you look after by hand. Each carousel is built ahead of time and served as ready-made JSON, so the home page stays fast.</p>
+    </div>
+    <ul class="never" id="never"></ul>
+  </div>
+</section>
+
+<section class="band" id="screenshots">
+  <div class="wrap">
+    <h2>See it in Koha</h2>
+    <p class="intro">Screenshots from a test Koha with the plugin installed.</p>
+    <div class="shots">
+      <figure>
+        <img src="img/opac-aquarium.webp" alt="The OPAC home page carousel turning over the aquarium wallpaper, with real book covers and the title and author under the front cover" width="867" height="511" loading="lazy">
+        <figcaption>The OPAC carousel on the aquarium wallpaper, with real covers.</figcaption>
+      </figure>
+      <div class="stackf">
+        <figure>
+          <img src="img/settings-filters.webp" alt="Settings: titles from newest titles with covers, dropdowns for library, item type and collection code, number of titles 30, layout merry-go-round" width="1100" height="520" loading="lazy">
+          <figcaption>Pick the source and filter it with dropdowns of your own libraries, item types and collections.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/settings-appearance.webp" alt="Settings: appearance with theme, custom colours or wallpaper, six theme swatches and a live preview of the ring" width="1100" height="680" loading="lazy">
+          <figcaption>Choose a theme, your own colours or a wallpaper, and watch the preview change as you go.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band langs" id="languages">
+  <div class="wrap">
+    <h2>Speaks six languages</h2>
+    <p class="intro">The carousel follows the page's Koha language, and each carousel can have its own title in every one. It uses the same translation core as Koha Yellow Sticky.</p>
+    <div class="lang">
+      <span>English</span><span>Español</span><span>Français</span><span>Cymraeg</span><span>Gàidhlig</span><span>Gaeilge</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="intro">Three small parts, each in the language that suits its job.</p>
+    <div class="flow" id="flow"></div>
+  </div>
+</section>
+
+<section class="band" id="install" style="padding-top:0">
+  <div class="wrap cols">
+    <div>
+      <h2>Install in a few minutes</h2>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="tip">
+      <h3>No covers showing on Koha 25.05 or later?</h3>
+      <p>Koha can send a Content-Security-Policy that only allows images from Koha itself. Add Amazon's image host to <code>img-src</code> in koha-conf.xml, under <code>content_security_policy</code> › <code>opac</code>, then restart Plack. The settings page warns you when this is needed.</p>
+      <div class="codebox"><button type="button" class="copy" data-copy="host">Copy</button><pre><code id="host">https://images-na.ssl-images-amazon.com</code></pre></div>
+      <p style="margin-top:16px">To check that the server can reach Amazon:</p>
+      <div class="codebox"><button type="button" class="copy" data-copy="check">Copy</button><pre><code id="check">carouselplus-builder --check-cover 9780306406157</code></pre></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <img src="img/carouselplus-icon.svg" alt="" width="40" height="40">
+    <span>CarouselPlus for Koha · free software under GPL-3.0</span>
+    <a href="https://github.com/LightwaveLibrary/Koha-plugin-carouselplus">Source code</a>
+    <a href="https://github.com/LightwaveLibrary/Koha-plugin-carouselplus/releases">Releases</a>
+    <a href="https://github.com/LightwaveLibrary/Koha-plugin-carouselplus/issues">Report a problem</a>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- sample covers ---------- */
+const books = [
+  ['The Lighthouse Keeper\'s Almanac','Mara Quillon','#c53030','#fff'],
+  ['Small Gods of the Kitchen','Tobias Fenn','#dd6b20','#fffaf0'],
+  ['A Field Guide to Clouds','Ines Halvorsen','#2b6cb0','#fff'],
+  ['Midnight at the Botanic Garden','R. K. Osei','#276749','#f0fff4'],
+  ['Learn Welsh in Ninety Days','Gwen Pritchard','#b7791f','#1a202c'],
+  ['The Brass Horse','Lucia Marrow','#6b46c1','#faf5ff'],
+  ['Tides','Ahmed Rahal','#2c7a7b','#e6fffa'],
+  ['Baking with Grandma Oona','Oona Byrne','#f6e05e','#744210'],
+  ['Northern Lights, Southern Hearts','Signe Dahl','#1a365d','#90cdf4'],
+  ['The Quiet Library','Henry Ashdown','#9b2c2c','#fed7d7'],
+  ['Rocket Club','Priya Nair','#e53e3e','#fff'],
+  ['Hidden Rivers of the City','Daniel Ortiz','#4a5568','#e2e8f0'],
+  ['The Orchard Year','Clare Whitlow','#38a169','#fff'],
+  ['Mermaids Don\'t Do Maths','Fia MacLeod','#d53f8c','#fff5f7'],
+  ['A Short History of Maps','Jonas Brekke','#975a16','#fefcbf'],
+  ['Snow Day','Ama Mensah','#bee3f8','#1a365d'],
+];
+const n = books.length;
+const ring = $('ring');
+ring.innerHTML = books.map(([t,a,bg,fg],i)=>
+  `<div class="cover" data-i="${i}" role="button" tabindex="-1" aria-label="${t.replace(/"/g,'&quot;')} by ${a}" style="background:linear-gradient(160deg,${bg},color-mix(in srgb,${bg} 70%,#000));color:${fg}"><b>${t}</b><i>${a}</i></div>`).join('');
+const els = [...ring.children];
+
+/* ---------- ring geometry ---------- */
+const P = 1400;
+let pos = 0, target = 0, size = {};
+function measure(){
+  const w = ring.clientWidth, h = ring.clientHeight;
+  const cover = Math.max(110, Math.min(h * 0.78, Math.max(w * 0.26, Math.min(150, w * 0.42)), 260));
+  const cw = cover * 2 / 3;
+  const half = w / 2 - 10 - cw / 2;
+  const rz = Math.max(cw, Math.min(half * 0.5, 480));
+  const rx = Math.max(cw, half * (P + rz) / P);
+  size = {cover, cw, rx, rz};
+  for (const e of els){
+    e.style.width = cw + 'px'; e.style.height = cover + 'px';
+    e.style.padding = (cover*0.08)+"px "+(cw*0.1)+"px "+(cover*0.06)+"px "+(cw*0.12)+"px"; e.style.marginLeft = -cw/2 + 'px'; e.style.marginTop = -cover/2 + 'px';
+    e.firstChild.style.fontSize = Math.max(10, cw * 0.1) + 'px';
+    e.lastChild.style.fontSize = Math.max(9, cw * 0.062) + 'px';
+  }
+}
+const mod = (a,m)=>((a%m)+m)%m;
+function draw(t){
+  const {rx, rz, cover} = size;
+  const front = mod(Math.round(pos), n);
+  els.forEach((e,i)=>{
+    let d = mod(i - pos, n); if (d > n/2) d -= n;
+    const a = d / n * 2 * Math.PI;
+    const x = rx * Math.sin(a), z = rz * Math.cos(a) - rz;
+    const bob = reduce ? 0 : Math.sin(t/700 + i * 1.7) * cover * 0.03;
+    const y = -z * 0.22 + bob;
+    const shade = 1 + z / (2*rz) * 0.55;
+    e.style.transform = `translate3d(${x}px,${y}px,${z}px)`;
+    e.style.zIndex = Math.round(1000 + z);
+    e.style.filter = `brightness(${shade.toFixed(3)})`;
+    e.classList.toggle('front', i === front);
+  });
+}
+let lastFront = -1;
+function caption(){
+  const f = mod(Math.round(target), n);
+  if (f === lastFront) return; lastFront = f;
+  const [t,a] = books[f];
+  $('cap').innerHTML = `<b></b>by <span></span>`;
+  $('cap').querySelector('b').textContent = t;
+  $('cap').querySelector('span').textContent = a;
+}
+function loop(t){
+  pos += (target - pos) * (reduce ? 1 : 0.08);
+  if (Math.abs(target - pos) < 0.001) pos = target;
+  draw(t || 0);
+  requestAnimationFrame(loop);
+}
+
+/* ---------- controls ---------- */
+let playing = !reduce, timer;
+function go(k){ target = Math.round(target) + k; caption(); }
+function restart(){ clearInterval(timer); if (playing) timer = setInterval(()=>go(1), 3500); }
+$('next').addEventListener('click', ()=>{ go(1); restart(); });
+$('prev').addEventListener('click', ()=>{ go(-1); restart(); });
+$('pause').addEventListener('click', ()=>{ playing = !playing; $('pause').textContent = playing ? 'Pause' : 'Play'; restart(); });
+$('pause').textContent = playing ? 'Pause' : 'Play';
+ring.addEventListener('click', e=>{
+  const c = e.target.closest('.cover'); if (!c || dragged) return;
+  let d = mod(+c.dataset.i - Math.round(target), n); if (d > n/2) d -= n;
+  go(d); restart();
+});
+const stage = $('stage');
+let hover = false;
+stage.addEventListener('mouseenter', ()=>{ hover = true; clearInterval(timer); });
+stage.addEventListener('mouseleave', ()=>{ hover = false; restart(); });
+stage.tabIndex = 0;
+stage.addEventListener('keydown', e=>{
+  if (e.key === 'ArrowRight'){ go(1); e.preventDefault(); }
+  if (e.key === 'ArrowLeft'){ go(-1); e.preventDefault(); }
+});
+let dragX = null, dragStart = 0, dragged = false;
+stage.addEventListener('pointerdown', e=>{ if (e.target.closest('button')) return; dragX = e.clientX; dragStart = target; dragged = false; });
+addEventListener('pointermove', e=>{
+  if (dragX === null) return;
+  const dx = e.clientX - dragX;
+  if (Math.abs(dx) > 6) dragged = true;
+  target = dragStart - dx / (size.cw + 24);
+});
+addEventListener('pointerup', ()=>{
+  if (dragX === null) return; dragX = null;
+  target = Math.round(target); caption();
+  setTimeout(()=>dragged = false, 0);
+  if (!hover) restart();
+});
+
+/* ---------- wallpapers ---------- */
+const wps = [['aquarium','Aquarium'],['city-night','City at night'],['city-sunset','City sunset'],['snowfall','Snowfall'],['northern-lights','Northern lights'],['','Plain']];
+$('pick').insertAdjacentHTML('beforeend', wps.map(([f,l])=>
+  `<button type="button" id="wp-${f||'plain'}" data-f="${f}" aria-pressed="${f==='aquarium'}">${f?`<img src="wallpapers/${f}.svg" alt="">`:'<i class="sw"></i>'}${l}</button>`).join(''));
+$('pick').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if (!b) return;
+  for (const x of $('pick').querySelectorAll('button')) x.setAttribute('aria-pressed', x === b);
+  const f = b.dataset.f;
+  stage.classList.toggle('plain', !f);
+  $('wp').hidden = !f;
+  if (f) $('wp').src = `wallpapers/${f}.svg`;
+});
+
+const ro = new ResizeObserver(()=>{ measure(); draw(performance.now()); });
+ro.observe(ring);
+measure(); caption(); restart(); requestAnimationFrame(loop);
+
+/* ---------- page content ---------- */
+const icon = (body) => `<svg viewBox="0 0 52 52" aria-hidden="true">${body}</svg>`;
+const feats = [
+  [icon('<ellipse cx="26" cy="40" rx="22" ry="6" fill="#3182ce"/><rect x="24" y="8" width="4" height="32" fill="#d69e2e"/><rect x="8" y="18" width="10" height="16" rx="1" fill="#dd6b20"/><rect x="21" y="20" width="10" height="16" rx="1" fill="#38a169"/><rect x="34" y="18" width="10" height="16" rx="1" fill="#805ad5"/><path d="M26 4 8 16h36z" fill="#e53e3e"/>'),
+   'A real merry-go-round','Covers ride a turning 3D ring across the full width of the page, bobbing like carousel horses. Visitors drag or click a cover to spin it to the front. Prefer something calmer? Choose a scrolling row, coverflow, a grid or one title at a time.'],
+  [`<span class="big">30</span>`,'Newest titles, always with covers','It finds the most recently added titles that actually have an Amazon cover, 30 by default, so the carousel never fills with blank boxes. You can also show the newest titles of any kind, or a public list.'],
+  [icon('<rect x="6" y="9" width="40" height="9" rx="4" fill="#ebf4ff" stroke="#2c5282" stroke-width="2"/><path d="m36 12 3 3 3-3" fill="none" stroke="#2c5282" stroke-width="2"/><rect x="6" y="22" width="40" height="9" rx="4" fill="#ebf4ff" stroke="#2c5282" stroke-width="2"/><path d="m36 25 3 3 3-3" fill="none" stroke="#2c5282" stroke-width="2"/><rect x="6" y="35" width="40" height="9" rx="4" fill="#f0fff4" stroke="#38a169" stroke-width="2"/><path d="m36 38 3 3 3-3" fill="none" stroke="#38a169" stroke-width="2"/>'),
+   'Filters from your own Koha','Narrow each carousel with dropdowns of this Koha\'s libraries, item types and collection codes. No codes to look up or type. Show a carousel on every library\'s OPAC, or only on the ones you tick.'],
+  [icon('<circle cx="18" cy="20" r="12" fill="#e53e3e" opacity=".85"/><circle cx="34" cy="20" r="12" fill="#3182ce" opacity=".85"/><circle cx="26" cy="33" r="12" fill="#f6e05e" opacity=".85"/>'),
+   'Themes, colours and wallpapers','Match your OPAC, pick a ready-made theme (light, dark, warm, forest or high contrast), set your own colours with a picker, or use a wallpaper picture from a link or Koha\'s uploads. Five animated wallpapers come with it, each only 10 to 30 KB.'],
+  [icon('<rect x="7" y="10" width="38" height="28" rx="4" fill="#2c5282"/><path d="M19 17v14l12-7z" fill="#fff"/><path d="M14 44h24" stroke="#2c5282" stroke-width="3" stroke-linecap="round"/>'),
+   'Autoplay that behaves','Turns on its own at the pace you choose and in either direction, pauses when a visitor hovers, and holds still for anyone who has asked their device for reduced motion.'],
+  [icon('<path d="M10 26a16 16 0 1 0 6-12.5" fill="none" stroke="#38a169" stroke-width="4" stroke-linecap="round"/><path d="M8 8v8h8" fill="none" stroke="#38a169" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'),
+   'Rebuilt every night','Each carousel is rebuilt when staff save settings and by Koha\'s nightly plugin job, so new arrivals show up on their own. One click rebuilds it right away.'],
+];
+$('feats').innerHTML = feats.map(([ic,h,p])=>`<div class="feat">${ic}<h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const tick = '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#38a169"/><path d="m8 14.5 4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$('never').innerHTML = [
+  'Never writes into Koha news',
+  'Never touches HTML customizations or OpacUserJS',
+  'Never stores cover URLs ahead of time',
+  'Loads on the OPAC with a loader of a few hundred bytes',
+  'Uninstalling removes everything it added',
+].map(t=>`<li>${tick}<span>${t}</span></li>`).join('');
+
+$('flow').innerHTML = [
+  ['Perl','The Koha plugin','Adds the settings page, the REST route the OPAC asks for carousels, and a cache table. It runs the builder when you save and every night.'],
+  ['Rust','The builder','Reads Koha\'s database, normalises ISBNs the way Koha does, checks which Amazon covers exist, and writes ready-made JSON to the cache. Static binaries ship for x86_64 and ARM Linux.'],
+  ['Svelte','The carousel','On the OPAC home page a tiny loader fetches the carousel script, which asks for the cached JSON in the page\'s language and draws it.'],
+].map(([l,h,p])=>`<div class="step"><span class="tag">${l}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+$('steps').innerHTML = [
+  ['Download the plugin','Get <a href="https://github.com/LightwaveLibrary/Koha-plugin-carouselplus/releases/latest">koha-carouselplus-X.Y.Z.kpz</a> from the latest release on GitHub.'],
+  ['Upload it to Koha','In the staff client go to Administration › Manage plugins and upload the .kpz.'],
+  ['Turn on Amazon covers','Set the OPACAmazonCoverImages system preference to show, if it is off.'],
+  ['Configure your first carousel','Open the plugin\'s Configure page, choose what it shows and how it looks, and save. It appears on the OPAC home page.'],
+].map(([h,p],i)=>`<li><span class="n">${i+1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+
+for (const b of document.querySelectorAll('.copy')) b.addEventListener('click', async ()=>{
+  try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select it'; }
+  setTimeout(()=>b.textContent = 'Copy', 1600);
+});
+}
+</script>
+</body>
+</html>
