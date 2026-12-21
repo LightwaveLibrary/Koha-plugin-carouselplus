@@ -12,7 +12,9 @@ customizations or OpacUserJS**, and never stores cover URLs ahead of time.
 
 - **Newest titles with covers**: finds the most recently added titles (30 by default) that
   actually have an Amazon cover, so the carousel never fills with blanks.
-- Other sources: newest titles, a public list (saved SQL reports are planned).
+- Other sources: newest titles, a public list, or a **saved SQL report** that returns a
+  `biblionumber` column (for example `SELECT items.biblionumber FROM items ... LIMIT 30`).
+  The report's order is kept; it runs read-only, and reports that ask for values can't be used.
 - **Filters** from dropdowns of this Koha's libraries, item types and collection codes
   (collection code is optional; Koha without collection codes just shows "Any").
 - Layouts: **merry-go-round** (the default: covers ride a turning 3D ring, bobbing like
