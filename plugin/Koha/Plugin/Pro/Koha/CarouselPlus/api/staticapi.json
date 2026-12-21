@@ -6,6 +6,15 @@
         "pluginStatic"
       ],
       "operationId": "carouselplusStaticcarousel_js",
+      "parameters": [
+        {
+          "name": "v",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Plugin version, so browsers fetch a fresh copy after an upgrade"
+        }
+      ],
       "produces": [
         "application/javascript",
         "text/css",
@@ -61,6 +70,15 @@
         "pluginStatic"
       ],
       "operationId": "carouselplusStaticcarousel_css",
+      "parameters": [
+        {
+          "name": "v",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Plugin version, so browsers fetch a fresh copy after an upgrade"
+        }
+      ],
       "produces": [
         "application/javascript",
         "text/css",
@@ -116,6 +134,15 @@
         "pluginStatic"
       ],
       "operationId": "carouselplusStaticconfigure_js",
+      "parameters": [
+        {
+          "name": "v",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Plugin version, so browsers fetch a fresh copy after an upgrade"
+        }
+      ],
       "produces": [
         "application/javascript",
         "text/css",
@@ -171,6 +198,15 @@
         "pluginStatic"
       ],
       "operationId": "carouselplusStaticconfigure_css",
+      "parameters": [
+        {
+          "name": "v",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Plugin version, so browsers fetch a fresh copy after an upgrade"
+        }
+      ],
       "produces": [
         "application/javascript",
         "text/css",
@@ -226,6 +262,15 @@
         "pluginStatic"
       ],
       "operationId": "carouselplusStaticlogo_svg",
+      "parameters": [
+        {
+          "name": "v",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Plugin version, so browsers fetch a fresh copy after an upgrade"
+        }
+      ],
       "produces": [
         "application/javascript",
         "text/css",
@@ -281,6 +326,15 @@
         "pluginStatic"
       ],
       "operationId": "carouselplusStaticwallpaper_aquarium",
+      "parameters": [
+        {
+          "name": "v",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Plugin version, so browsers fetch a fresh copy after an upgrade"
+        }
+      ],
       "produces": [
         "application/javascript",
         "text/css",
@@ -336,6 +390,15 @@
         "pluginStatic"
       ],
       "operationId": "carouselplusStaticwallpaper_city_night",
+      "parameters": [
+        {
+          "name": "v",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Plugin version, so browsers fetch a fresh copy after an upgrade"
+        }
+      ],
       "produces": [
         "application/javascript",
         "text/css",
@@ -391,6 +454,15 @@
         "pluginStatic"
       ],
       "operationId": "carouselplusStaticwallpaper_city_sunset",
+      "parameters": [
+        {
+          "name": "v",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Plugin version, so browsers fetch a fresh copy after an upgrade"
+        }
+      ],
       "produces": [
         "application/javascript",
         "text/css",
@@ -446,6 +518,15 @@
         "pluginStatic"
       ],
       "operationId": "carouselplusStaticwallpaper_snowfall",
+      "parameters": [
+        {
+          "name": "v",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Plugin version, so browsers fetch a fresh copy after an upgrade"
+        }
+      ],
       "produces": [
         "application/javascript",
         "text/css",
@@ -501,6 +582,15 @@
         "pluginStatic"
       ],
       "operationId": "carouselplusStaticwallpaper_northern_lights",
+      "parameters": [
+        {
+          "name": "v",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Plugin version, so browsers fetch a fresh copy after an upgrade"
+        }
+      ],
       "produces": [
         "application/javascript",
         "text/css",
