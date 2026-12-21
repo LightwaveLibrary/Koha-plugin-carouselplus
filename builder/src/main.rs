@@ -10,6 +10,7 @@ mod covers;
 mod db;
 mod isbn;
 mod koha_conf;
+mod report;
 
 use std::process::ExitCode;
 
@@ -154,7 +155,17 @@ fn build_one(
             args.max_scan,
         )?,
         Source::Report { report_id } => {
-            return Err(format!("saved report {report_id}: report sources are not built yet").into());
+            let titles = report::run(conn, *report_id, args.max_scan)?;
+            if titles.is_empty() {
+                return Err(format!("saved report {report_id} returned no titles in the catalogue").into());
+            }
+            carousel::build(
+                c,
+                |off, page| Ok::<_, std::convert::Infallible>(titles.iter().skip(off as usize).take(page as usize).cloned().collect()),
+                has_cover,
+                args.workers,
+                args.max_scan,
+            )?
         }
     };
 

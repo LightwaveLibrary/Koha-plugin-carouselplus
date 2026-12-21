@@ -284,8 +284,8 @@ sub csp_blocks_covers {
 
 =head2 choices
 
-The libraries, item types and collection codes this Koha has, for the settings
-page's dropdowns: { libraries => [{code, name}], itemtypes => [...], ccodes => [...] }.
+The libraries, item types, collection codes and saved reports this Koha has, for
+the settings page's dropdowns: { libraries => [{code, name}], itemtypes, ccodes, reports }.
 Collection codes are the CCODE authorised values; many libraries have none, and
 the page then offers only "Any". A failed query gives an empty list, never an error.
 
@@ -298,6 +298,7 @@ sub choices {
         libraries => 'SELECT branchcode, branchname FROM branches ORDER BY branchname',
         itemtypes => 'SELECT itemtype, description FROM itemtypes ORDER BY description',
         ccodes    => q{SELECT authorised_value, lib FROM authorised_values WHERE category = 'CCODE' ORDER BY lib},
+        reports   => 'SELECT id, report_name FROM saved_sql ORDER BY report_name',
     );
     my %out;
     for my $key ( keys %sql ) {

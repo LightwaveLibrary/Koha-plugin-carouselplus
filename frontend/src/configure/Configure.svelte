@@ -94,7 +94,10 @@
   function sourceText(c) {
     const s = c.source || {};
     if (s.type === 'list') return T('source_list_n', { id: s.list_id || '?' });
-    if (s.type === 'report') return T('source_report_n', { id: s.report_id || '?' });
+    if (s.type === 'report') {
+      const r = (setup.choices?.reports || []).find((x) => String(x.code) === String(s.report_id));
+      return r ? `${T('source_report')}: ${r.name}` : T('source_report_n', { id: s.report_id || '?' });
+    }
     return T('source_' + (s.type || 'newest_with_covers'));
   }
 

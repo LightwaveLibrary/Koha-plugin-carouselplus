@@ -26,7 +26,7 @@
   // The dropdowns' entries, from this Koha. A code saved earlier that Koha no
   // longer has stays on the list, marked, so saving doesn't drop it silently.
   function options(list, current) {
-    const out = (list || []).map((o) => ({ code: o.code, name: o.name === o.code ? o.code : `${o.name} (${o.code})` }));
+    const out = (list || []).map((o) => ({ code: String(o.code), name: String(o.name) === String(o.code) ? String(o.code) : `${o.name} (${o.code})` }));
     if (current && !out.some((o) => o.code === current)) out.unshift({ code: current, name: T('unknown_code', { code: current }) });
     return out;
   }
@@ -155,9 +155,18 @@
     {:else if carousel.source.type === 'report'}
       <div class="cpe-row">
         <label for="{uid}-report" class="cpe-label">{T('report_id')}</label>
-        <input id="{uid}-report" type="number" min="1" class="form-control cpe-narrow" bind:value={carousel.source.report_id} />
+        {#if choices.reports?.length}
+          <select id="{uid}-report" class="form-select" bind:value={carousel.source.report_id}>
+            <option value={undefined} disabled>{T('choose_report')}</option>
+            {#each options(choices.reports, carousel.source.report_id ? String(carousel.source.report_id) : '') as o (o.code)}
+              <option value={Number(o.code)}>{o.name}</option>
+            {/each}
+          </select>
+        {:else}
+          <input id="{uid}-report" type="number" min="1" class="form-control cpe-narrow" bind:value={carousel.source.report_id} />
+        {/if}
       </div>
-      <p class="cpe-hint">{T('hint_report')}</p>
+      <div class="alert alert-info cpe-report-hint">{T('hint_report')}<br /><code>SELECT items.biblionumber FROM items … ORDER BY items.dateaccessioned DESC LIMIT 30</code></div>
     {/if}
 
     <div class="cpe-row">
