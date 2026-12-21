@@ -69,11 +69,11 @@ sub opac_js {
   if (!document.body || document.body.id !== 'opac-main') return;
   var css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = '$API_BASE/static/dist/carousel.css';
+  css.href = '$API_BASE/static/dist/carousel.css?v=$VERSION';
   document.head.appendChild(css);
   var s = document.createElement('script');
   s.type = 'module';
-  s.src = '$API_BASE/static/dist/carousel.js';
+  s.src = '$API_BASE/static/dist/carousel.js?v=$VERSION';
   s.dataset.api = '$API_BASE';
   document.head.appendChild(s);
 })();
