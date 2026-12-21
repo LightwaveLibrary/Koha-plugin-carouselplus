@@ -2,7 +2,7 @@
 [% INCLUDE 'doc-head-open.inc' %]
 <title>CarouselPlus &rsaquo; Plugins &rsaquo; Koha</title>
 [% INCLUDE 'doc-head-close.inc' %]
-<link rel="stylesheet" href="[% api_base | html %]/static/dist/configure.css">
+<link rel="stylesheet" href="[% api_base | html %]/static/dist/configure.css?v=[% version | uri %]">
 </head>
 <body id="plugins_carouselplus_configure" class="plugins">
 [% WRAPPER 'header.inc' %]
@@ -33,5 +33,5 @@
 </div>
 
 <script[% IF csp_nonce %] nonce="[% csp_nonce | html %]"[% END %]>window.CarouselPlusSetup = [% setup | $raw %];</script>
-<script type="module" src="[% api_base | html %]/static/dist/configure.js"></script>
+<script type="module" src="[% api_base | html %]/static/dist/configure.js?v=[% version | uri %]"></script>
 [% INCLUDE 'intranet-bottom.inc' %]
