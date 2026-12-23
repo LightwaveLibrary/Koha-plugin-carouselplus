@@ -39,7 +39,7 @@ jobs:
       tag: ${{ steps.v.outputs.tag }}
       ref: ${{ steps.v.outputs.ref }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: v
@@ -72,7 +72,7 @@ jobs:
           - arch: aarch64
             target: aarch64-unknown-linux-musl
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.version.outputs.ref }}
       - run: scripts/set-version.sh "${{ needs.version.outputs.version }}"
@@ -92,7 +92,7 @@ jobs:
           mkdir -p out
           cp builder/target/${{ matrix.target }}/release/carouselplus-builder out/carouselplus-builder-${{ matrix.arch }}
           file out/*
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: builder-${{ matrix.arch }}
           path: out/
@@ -101,7 +101,7 @@ jobs:
     needs: [version, builder]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.version.outputs.ref }}
       - run: scripts/set-version.sh "${{ needs.version.outputs.version }}"
@@ -109,14 +109,14 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -y libjson-perl zip
       - run: cd plugin && prove -I. -It/lib t/
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: cd frontend && npm ci && npm test && npm run build
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: builder-*
           merge-multiple: true
@@ -167,7 +167,7 @@ jobs:
           echo "Release $TAG is published with koha-carouselplus-$V.kpz." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the kpz as a build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: koha-carouselplus-kpz
           path: dist/koha-carouselplus-*.kpz
